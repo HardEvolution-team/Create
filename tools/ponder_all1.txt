@@ -1,0 +1,509 @@
+wait 20
+ccmd ponder check
+ccmd ponder shaft 0 35%
+wait 9
+shot q_Kinetics_shaftAsRelay_35
+ccmd ponder shaft 0 80%
+wait 9
+shot q_Kinetics_shaftAsRelay_80
+ccmd ponder shaft 1 35%
+wait 9
+shot q_Kinetics_shaftsCanBeEncased_35
+ccmd ponder shaft 1 80%
+wait 9
+shot q_Kinetics_shaftsCanBeEncased_80
+ccmd ponder cogwheel 0 35%
+wait 9
+shot q_Kinetics_cogAsRelay_35
+ccmd ponder cogwheel 0 80%
+wait 9
+shot q_Kinetics_cogAsRelay_80
+ccmd ponder cogwheel 1 35%
+wait 9
+shot q_Kinetics_cogsSpeedUp_35
+ccmd ponder cogwheel 1 80%
+wait 9
+shot q_Kinetics_cogsSpeedUp_80
+ccmd ponder cogwheel 2 35%
+wait 9
+shot q_Kinetics_cogwheelsCanBeEncased_35
+ccmd ponder cogwheel 2 80%
+wait 9
+shot q_Kinetics_cogwheelsCanBeEncased_80
+ccmd ponder large_cogwheel 1 35%
+wait 9
+shot q_Kinetics_largeCogAsRelay_35
+ccmd ponder large_cogwheel 1 80%
+wait 9
+shot q_Kinetics_largeCogAsRelay_80
+ccmd ponder belt_connector 0 35%
+wait 9
+shot q_Belt_beltConnector_35
+ccmd ponder belt_connector 0 80%
+wait 9
+shot q_Belt_beltConnector_80
+ccmd ponder belt_connector 1 35%
+wait 9
+shot q_Belt_directions_35
+ccmd ponder belt_connector 1 80%
+wait 9
+shot q_Belt_directions_80
+ccmd ponder belt_connector 2 35%
+wait 9
+shot q_Belt_transport_35
+ccmd ponder belt_connector 2 80%
+wait 9
+shot q_Belt_transport_80
+ccmd ponder belt_connector 3 35%
+wait 9
+shot q_Belt_beltsCanBeEncased_35
+ccmd ponder belt_connector 3 80%
+wait 9
+shot q_Belt_beltsCanBeEncased_80
+ccmd ponder gearbox 0 35%
+wait 9
+shot q_Kinetics_gearbox_35
+ccmd ponder gearbox 0 80%
+wait 9
+shot q_Kinetics_gearbox_80
+ccmd ponder clutch 0 35%
+wait 9
+shot q_Kinetics_clutch_35
+ccmd ponder clutch 0 80%
+wait 9
+shot q_Kinetics_clutch_80
+ccmd ponder gearshift 0 35%
+wait 9
+shot q_Kinetics_gearshift_35
+ccmd ponder gearshift 0 80%
+wait 9
+shot q_Kinetics_gearshift_80
+ccmd ponder sequenced_gearshift 0 35%
+wait 9
+shot q_Kinetics_sequencedGearshift_35
+ccmd ponder sequenced_gearshift 0 80%
+wait 9
+shot q_Kinetics_sequencedGearshift_80
+ccmd ponder encased_fan 0 35%
+wait 9
+shot q_Fan_direction_35
+ccmd ponder encased_fan 0 80%
+wait 9
+shot q_Fan_direction_80
+ccmd ponder encased_fan 1 35%
+wait 9
+shot q_Fan_processing_35
+ccmd ponder encased_fan 1 80%
+wait 9
+shot q_Fan_processing_80
+ccmd ponder creative_motor 0 35%
+wait 9
+shot q_Kinetics_creativeMotor_35
+ccmd ponder creative_motor 0 80%
+wait 9
+shot q_Kinetics_creativeMotor_80
+ccmd ponder creative_motor 1 35%
+wait 9
+shot q_Kinetics_creativeMotorMojang_35
+ccmd ponder creative_motor 1 80%
+wait 9
+shot q_Kinetics_creativeMotorMojang_80
+ccmd ponder water_wheel 0 35%
+wait 9
+shot q_Kinetics_waterWheel_35
+ccmd ponder water_wheel 0 80%
+wait 9
+shot q_Kinetics_waterWheel_80
+ccmd ponder large_water_wheel 0 35%
+wait 9
+shot q_Kinetics_largeWaterWheel_35
+ccmd ponder large_water_wheel 0 80%
+wait 9
+shot q_Kinetics_largeWaterWheel_80
+ccmd ponder hand_crank 0 35%
+wait 9
+shot q_Kinetics_handCrank_35
+ccmd ponder hand_crank 0 80%
+wait 9
+shot q_Kinetics_handCrank_80
+ccmd ponder copper_valve_handle 0 35%
+wait 9
+shot q_Kinetics_valveHandle_35
+ccmd ponder copper_valve_handle 0 80%
+wait 9
+shot q_Kinetics_valveHandle_80
+ccmd ponder encased_chain_drive 0 35%
+wait 9
+shot q_ChainDrive_chainDriveAsRelay_35
+ccmd ponder encased_chain_drive 0 80%
+wait 9
+shot q_ChainDrive_chainDriveAsRelay_80
+ccmd ponder encased_chain_drive 1 35%
+wait 9
+shot q_ChainDrive_adjustableChainGearshift_35
+ccmd ponder encased_chain_drive 1 80%
+wait 9
+shot q_ChainDrive_adjustableChainGearshift_80
+ccmd ponder rotation_speed_controller 0 35%
+wait 9
+shot q_Kinetics_speedController_35
+ccmd ponder rotation_speed_controller 0 80%
+wait 9
+shot q_Kinetics_speedController_80
+ccmd ponder speedometer 0 35%
+wait 9
+shot q_Kinetics_speedometer_35
+ccmd ponder speedometer 0 80%
+wait 9
+shot q_Kinetics_speedometer_80
+ccmd ponder stressometer 0 35%
+wait 9
+shot q_Kinetics_stressometer_35
+ccmd ponder stressometer 0 80%
+wait 9
+shot q_Kinetics_stressometer_80
+ccmd ponder millstone 0 35%
+wait 9
+shot q_Processing_millstone_35
+ccmd ponder millstone 0 80%
+wait 9
+shot q_Processing_millstone_80
+ccmd ponder crushing_wheel 0 35%
+wait 9
+shot q_Processing_crushingWheels_35
+ccmd ponder crushing_wheel 0 80%
+wait 9
+shot q_Processing_crushingWheels_80
+ccmd ponder mechanical_mixer 0 35%
+wait 9
+shot q_Processing_mixing_35
+ccmd ponder mechanical_mixer 0 80%
+wait 9
+shot q_Processing_mixing_80
+ccmd ponder mechanical_press 0 35%
+wait 9
+shot q_Processing_pressing_35
+ccmd ponder mechanical_press 0 80%
+wait 9
+shot q_Processing_pressing_80
+ccmd ponder mechanical_press 1 35%
+wait 9
+shot q_Processing_compacting_35
+ccmd ponder mechanical_press 1 80%
+wait 9
+shot q_Processing_compacting_80
+ccmd ponder basin 0 35%
+wait 9
+shot q_Processing_basin_35
+ccmd ponder basin 0 80%
+wait 9
+shot q_Processing_basin_80
+ccmd ponder empty_blaze_burner 0 35%
+wait 9
+shot q_Processing_emptyBlazeBurner_35
+ccmd ponder empty_blaze_burner 0 80%
+wait 9
+shot q_Processing_emptyBlazeBurner_80
+ccmd ponder blaze_burner 0 35%
+wait 9
+shot q_Processing_blazeBurner_35
+ccmd ponder blaze_burner 0 80%
+wait 9
+shot q_Processing_blazeBurner_80
+ccmd ponder depot 0 35%
+wait 9
+shot q_Belt_depot_35
+ccmd ponder depot 0 80%
+wait 9
+shot q_Belt_depot_80
+ccmd ponder weighted_ejector 0 35%
+wait 9
+shot q_Ejector_ejector_35
+ccmd ponder weighted_ejector 0 80%
+wait 9
+shot q_Ejector_ejector_80
+ccmd ponder weighted_ejector 1 35%
+wait 9
+shot q_Ejector_splitY_35
+ccmd ponder weighted_ejector 1 80%
+wait 9
+shot q_Ejector_splitY_80
+ccmd ponder weighted_ejector 2 35%
+wait 9
+shot q_Ejector_redstone_35
+ccmd ponder weighted_ejector 2 80%
+wait 9
+shot q_Ejector_redstone_80
+ccmd ponder mechanical_crafter 0 35%
+wait 9
+shot q_Crafter_setup_35
+ccmd ponder mechanical_crafter 0 80%
+wait 9
+shot q_Crafter_setup_80
+ccmd ponder mechanical_crafter 1 35%
+wait 9
+shot q_Crafter_connect_35
+ccmd ponder mechanical_crafter 1 80%
+wait 9
+shot q_Crafter_connect_80
+ccmd ponder mechanical_crafter 2 35%
+wait 9
+shot q_Crafter_covers_35
+ccmd ponder mechanical_crafter 2 80%
+wait 9
+shot q_Crafter_covers_80
+ccmd ponder item_vault 0 35%
+wait 9
+shot q_ItemVault_storage_35
+ccmd ponder item_vault 0 80%
+wait 9
+shot q_ItemVault_storage_80
+ccmd ponder item_vault 1 35%
+wait 9
+shot q_ItemVault_sizes_35
+ccmd ponder item_vault 1 80%
+wait 9
+shot q_ItemVault_sizes_80
+ccmd ponder chute 0 35%
+wait 9
+shot q_Chute_downward_35
+ccmd ponder chute 0 80%
+wait 9
+shot q_Chute_downward_80
+ccmd ponder chute 1 35%
+wait 9
+shot q_Chute_upward_35
+ccmd ponder chute 1 80%
+wait 9
+shot q_Chute_upward_80
+ccmd ponder chute 2 35%
+wait 9
+shot q_Chute_smart_35
+ccmd ponder chute 2 80%
+wait 9
+shot q_Chute_smart_80
+ccmd ponder brass_funnel 0 35%
+wait 9
+shot q_Funnel_brass_35
+ccmd ponder brass_funnel 0 80%
+wait 9
+shot q_Funnel_brass_80
+ccmd ponder andesite_funnel 0 35%
+wait 9
+shot q_Funnel_intro_35
+ccmd ponder andesite_funnel 0 80%
+wait 9
+shot q_Funnel_intro_80
+ccmd ponder andesite_funnel 1 35%
+wait 9
+shot q_Funnel_directionality_35
+ccmd ponder andesite_funnel 1 80%
+wait 9
+shot q_Funnel_directionality_80
+ccmd ponder andesite_funnel 2 35%
+wait 9
+shot q_Funnel_compat_35
+ccmd ponder andesite_funnel 2 80%
+wait 9
+shot q_Funnel_compat_80
+ccmd ponder andesite_funnel 3 35%
+wait 9
+shot q_Funnel_redstone_35
+ccmd ponder andesite_funnel 3 80%
+wait 9
+shot q_Funnel_redstone_80
+ccmd ponder andesite_funnel 4 35%
+wait 9
+shot q_Funnel_transposer_35
+ccmd ponder andesite_funnel 4 80%
+wait 9
+shot q_Funnel_transposer_80
+ccmd ponder andesite_tunnel 0 35%
+wait 9
+shot q_Tunnel_andesite_35
+ccmd ponder andesite_tunnel 0 80%
+wait 9
+shot q_Tunnel_andesite_80
+ccmd ponder brass_tunnel 0 35%
+wait 9
+shot q_Tunnel_brass_35
+ccmd ponder brass_tunnel 0 80%
+wait 9
+shot q_Tunnel_brass_80
+ccmd ponder brass_tunnel 1 35%
+wait 9
+shot q_Tunnel_brassModes_35
+ccmd ponder brass_tunnel 1 80%
+wait 9
+shot q_Tunnel_brassModes_80
+ccmd ponder linear_chassis 0 35%
+wait 9
+shot q_Chassis_linearGroup_35
+ccmd ponder linear_chassis 0 80%
+wait 9
+shot q_Chassis_linearGroup_80
+ccmd ponder linear_chassis 1 35%
+wait 9
+shot q_Chassis_linearAttachement_35
+ccmd ponder linear_chassis 1 80%
+wait 9
+shot q_Chassis_linearAttachement_80
+ccmd ponder radial_chassis 0 35%
+wait 9
+shot q_Chassis_radial_35
+ccmd ponder radial_chassis 0 80%
+wait 9
+shot q_Chassis_radial_80
+ccmd ponder super_glue 0 35%
+wait 9
+shot q_Chassis_superGlue_35
+ccmd ponder super_glue 0 80%
+wait 9
+shot q_Chassis_superGlue_80
+ccmd ponder sticker 0 35%
+wait 9
+shot q_Redstone_sticker_35
+ccmd ponder sticker 0 80%
+wait 9
+shot q_Redstone_sticker_80
+ccmd ponder mechanical_arm 0 35%
+wait 9
+shot q_Arm_setup_35
+ccmd ponder mechanical_arm 0 80%
+wait 9
+shot q_Arm_setup_80
+ccmd ponder mechanical_arm 1 35%
+wait 9
+shot q_Arm_filtering_35
+ccmd ponder mechanical_arm 1 80%
+wait 9
+shot q_Arm_filtering_80
+ccmd ponder mechanical_arm 2 35%
+wait 9
+shot q_Arm_modes_35
+ccmd ponder mechanical_arm 2 80%
+wait 9
+shot q_Arm_modes_80
+ccmd ponder mechanical_arm 3 35%
+wait 9
+shot q_Arm_redstone_35
+ccmd ponder mechanical_arm 3 80%
+wait 9
+shot q_Arm_redstone_80
+ccmd ponder mechanical_piston 0 35%
+wait 9
+shot q_Piston_movement_35
+ccmd ponder mechanical_piston 0 80%
+wait 9
+shot q_Piston_movement_80
+ccmd ponder mechanical_piston 1 35%
+wait 9
+shot q_Piston_poles_35
+ccmd ponder mechanical_piston 1 80%
+wait 9
+shot q_Piston_poles_80
+ccmd ponder mechanical_piston 2 35%
+wait 9
+shot q_Piston_movementModes_35
+ccmd ponder mechanical_piston 2 80%
+wait 9
+shot q_Piston_movementModes_80
+ccmd ponder rope_pulley 0 35%
+wait 9
+shot q_Pulley_movement_35
+ccmd ponder rope_pulley 0 80%
+wait 9
+shot q_Pulley_movement_80
+ccmd ponder rope_pulley 1 35%
+wait 9
+shot q_Pulley_movementModes_35
+ccmd ponder rope_pulley 1 80%
+wait 9
+shot q_Pulley_movementModes_80
+ccmd ponder rope_pulley 2 35%
+wait 9
+shot q_Pulley_multiRope_35
+ccmd ponder rope_pulley 2 80%
+wait 9
+shot q_Pulley_multiRope_80
+ccmd ponder rope_pulley 3 35%
+wait 9
+shot q_Pulley_attachment_35
+ccmd ponder rope_pulley 3 80%
+wait 9
+shot q_Pulley_attachment_80
+ccmd ponder elevator_pulley 0 35%
+wait 9
+shot q_Elevator_elevator_35
+ccmd ponder elevator_pulley 0 80%
+wait 9
+shot q_Elevator_elevator_80
+ccmd ponder elevator_pulley 1 35%
+wait 9
+shot q_Elevator_multiRope_35
+ccmd ponder elevator_pulley 1 80%
+wait 9
+shot q_Elevator_multiRope_80
+ccmd ponder windmill_bearing 0 35%
+wait 9
+shot q_Bearing_windmillsAsSource_35
+ccmd ponder windmill_bearing 0 80%
+wait 9
+shot q_Bearing_windmillsAsSource_80
+ccmd ponder windmill_bearing 1 35%
+wait 9
+shot q_Bearing_windmillsAnyStructure_35
+ccmd ponder windmill_bearing 1 80%
+wait 9
+shot q_Bearing_windmillsAnyStructure_80
+ccmd ponder white_sail 0 35%
+wait 9
+shot q_Bearing_sail_35
+ccmd ponder white_sail 0 80%
+wait 9
+shot q_Bearing_sail_80
+ccmd ponder sail_frame 0 35%
+wait 9
+shot q_Bearing_sailFrame_35
+ccmd ponder sail_frame 0 80%
+wait 9
+shot q_Bearing_sailFrame_80
+ccmd ponder mechanical_bearing 0 35%
+wait 9
+shot q_Bearing_mechanicalBearing_35
+ccmd ponder mechanical_bearing 0 80%
+wait 9
+shot q_Bearing_mechanicalBearing_80
+ccmd ponder mechanical_bearing 1 35%
+wait 9
+shot q_Bearing_bearingModes_35
+ccmd ponder mechanical_bearing 1 80%
+wait 9
+shot q_Bearing_bearingModes_80
+ccmd ponder mechanical_bearing 2 35%
+wait 9
+shot q_Bearing_stabilizedBearings_35
+ccmd ponder mechanical_bearing 2 80%
+wait 9
+shot q_Bearing_stabilizedBearings_80
+ccmd ponder clockwork_bearing 0 35%
+wait 9
+shot q_Bearing_clockwork_35
+ccmd ponder clockwork_bearing 0 80%
+wait 9
+shot q_Bearing_clockwork_80
+ccmd ponder gantry_shaft 0 35%
+wait 9
+shot q_Gantry_introForShaft_35
+ccmd ponder gantry_shaft 0 80%
+wait 9
+shot q_Gantry_introForShaft_80
+ccmd ponder gantry_carriage 0 35%
+wait 9
+shot q_Gantry_introForPinion_35
+ccmd ponder gantry_carriage 0 80%
+wait 9
+shot q_Gantry_introForPinion_80
+close
+wait 3
+quit

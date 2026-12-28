@@ -1,0 +1,58 @@
+cmd /gamemode creative
+wait 10
+cmd /gamerule doDaylightCycle false
+cmd /gamerule sendCommandFeedback false
+cmd /time set 6000
+cmd /tp @p 3 6.5 4 180 35
+fly
+clean
+wait 30
+cmd /fill -6 3 -14 44 3 14 stone
+cmd /fill -6 4 -14 44 14 14 air
+echo == arms
+cmd /setblock 0 4 0 create:depot default replace {HeldItem:{Item:{id:"minecraft:apple",Count:64b,Damage:0s},Pos:0.5f,InDirection:0}}
+cmd /setblock 4 4 0 create:depot
+cmd /setblock 2 3 -1 create:creative_motor facing=up replace {ScrollValue:64}
+cmd /setblock 2 4 -1 create:cogwheel axis=y
+cmd /setblock 2 4 0 create:mechanical_arm ceiling=false replace {InteractionPoints:[{Pos:[I;-2,0,0],Mode:"TAKE"},{Pos:[I;2,0,0],Mode:"DEPOSIT"}],Goggles:1b}
+cmd /setblock 8 6 0 create:mechanical_arm ceiling=true replace {InteractionPoints:[{Pos:[I;-1,-2,1],Mode:"TAKE"},{Pos:[I;2,-2,0],Mode:"DEPOSIT"}]}
+cmd /setblock 8 6 -1 create:cogwheel axis=y
+cmd /setblock 8 7 -1 create:creative_motor facing=down replace {ScrollValue:64}
+cmd /setblock 7 4 1 create:depot default replace {HeldItem:{Item:{id:"minecraft:stone",Count:64b,Damage:0s},Pos:0.5f,InDirection:0}}
+cmd /setblock 10 4 0 create:depot
+cmd /tp @p 5 7 6 180 25
+wait 14
+shot b_arm1
+wait 8
+shot b_arm2
+wait 8
+shot b_arm3
+wait 8
+shot b_arm4
+wait 8
+shot b_arm5
+wait 8
+shot b_arm6
+cmd /setblock 14 4 0 jukebox
+cmd /setblock 16 4 0 create:mechanical_arm ceiling=false replace {InteractionPoints:[{Pos:[I;-2,0,0],Mode:"DEPOSIT"},{Pos:[I;2,0,0],Mode:"TAKE"}],Goggles:1b}
+cmd /setblock 16 3 -1 create:creative_motor facing=up replace {ScrollValue:256}
+cmd /setblock 16 4 -1 create:cogwheel axis=y
+cmd /setblock 18 4 0 create:depot default replace {HeldItem:{Item:{id:"minecraft:record_13",Count:1b,Damage:0s},Pos:0.5f,InDirection:0}}
+cmd /tp @p 16.5 6.5 4 180 30
+wait 50
+shot b_dance1
+wait 7
+shot b_dance2
+echo == items
+cmd /replaceitem entity @p slot.hotbar.0 create:deployer 1
+cmd /replaceitem entity @p slot.hotbar.1 create:mechanical_arm 1
+cmd /replaceitem entity @p slot.hotbar.2 create:sequenced_gearshift 1
+cmd /replaceitem entity @p slot.hotbar.3 create:creative_crate 1
+cmd /replaceitem entity @p slot.hotbar.4 create:item_hatch 1
+cmd /replaceitem entity @p slot.hotbar.5 create:incomplete_precision_mechanism 1 0 {SequencedAssembly:{id:"sequenced_assembly/precision_mechanism",step:7,progress:0.46f}}
+cmd /replaceitem entity @p slot.hotbar.6 create:unprocessed_obsidian_sheet 1
+cmd /replaceitem entity @p slot.hotbar.7 create:precision_mechanism 1
+clean
+wait 10
+shot d_items
+quit

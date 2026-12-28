@@ -1,0 +1,66 @@
+gui off
+cmd /gamemode creative
+cmd /gamerule doDaylightCycle false
+cmd /gamerule sendCommandFeedback false
+cmd /time set 6000
+cmd /tp @p 3 12 5 180 40
+wait 60
+cmd /fill -6 3 -8 22 3 10 stone
+cmd /fill -6 4 -8 22 9 10 air
+cmd /setblock 0 5 0 create:creative_motor facing=east
+cmd /setblock 1 5 0 create:encased_chain_drive axis=x
+cmd /setblock 1 6 0 create:encased_chain_drive axis=x
+cmd /setblock 1 7 0 create:adjustable_chain_gearshift axis=x
+cmd /setblock 2 7 0 create:shaft axis=x
+cmd /setblock 2 5 0 create:speedometer facing=up,axis_along_first=true
+cmd /setblock 3 5 0 create:stressometer facing=south,axis_along_first=true
+cmd /setblock 4 5 0 create:rotation_speed_controller axis=x
+cmd /setblock 4 6 0 create:large_cogwheel axis=z
+cmd /setblock 5 5 0 create:andesite_encased_cogwheel axis=x,bottom_shaft=true,top_shaft=true
+cmd /setblock 6 5 0 create:brass_encased_cogwheel axis=x,bottom_shaft=true,top_shaft=false
+cmd /setblock 6 6 1 create:andesite_encased_large_cogwheel axis=x,bottom_shaft=false,top_shaft=true
+cmd /setblock 9 5 0 create:creative_motor facing=east
+cmd /setblock 10 5 0 create:shaft axis=x
+cmd /setblock 11 5 0 create:cogwheel axis=x
+cmd /setblock 13 4 0 create:shaft axis=x
+cmd /replaceitem entity @p slot.armor.head create:goggles
+cmd /replaceitem entity @p slot.weapon.mainhand create:wrench
+fly
+cmd /tp @p 3.5 6 4 180 20
+wait 70
+shot m_a
+use 13 4 0
+cmd /tp @p 7 6 4 180 20
+wait 30
+shot m_b
+view 2
+wait 10
+shot m_goggles
+view 0
+gui on
+cmd /tp @p 3.5 4.0 3 180 0
+wait 30
+shot m_stress
+cmd /tp @p 2.5 4.0 3 180 0
+wait 30
+shot m_speed
+cmd /replaceitem entity @p slot.weapon.mainhand create:shaft 16
+cmd /tp @p 9.2 6.5 0.5 -90 85
+wait 30
+shot m_box
+cmd /tp @p 10.95 6.5 0.5 -90 85
+wait 30
+shot m_ghost
+use 10 5 0
+wait 10
+shot m_placed
+cmd /tp @p 9.45 6.5 0.5 -90 89
+wait 20
+hold on
+wait 14
+hold off
+wait 5
+shot m_slider
+pages ^create:
+wait 20
+quit

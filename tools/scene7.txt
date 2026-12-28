@@ -1,0 +1,160 @@
+cmd /gamemode creative
+wait 10
+cmd /gamerule doDaylightCycle false
+cmd /gamerule sendCommandFeedback true
+cmd /time set 6000
+cmd /tp @p 5 7 8 180 25
+fly
+wait 40
+cmd /fill -6 3 -8 30 3 10 stone
+cmd /fill -6 4 -8 30 12 10 air
+cmd /clear @p
+cmd /setblock 0 5 0 create:shaft axis=z
+cmd /setblock 2 5 0 create:shaft axis=z
+cmd /setblock 6 5 0 create:shaft axis=z
+cmd /setblock 9 5 0 create:shaft axis=z
+cmd /setblock 13 9 0 create:shaft axis=z
+cmd /setblock 16 4 0 create:shaft axis=z
+cmd /setblock 16 8 0 create:shaft axis=z
+cmd /setblock 19 5 0 create:shaft axis=y
+cmd /setblock 23 5 0 create:shaft axis=y
+echo == belts built by hand
+cmd /replaceitem entity @p slot.weapon.mainhand create:belt_connector 1
+cmd /tp @p 3 6 3 180 25
+wait 5
+use 0 5 0 up
+wait 4
+cmd /tp @p 6.5 6 3 180 41
+wait 25
+clean on
+shot c_preview
+clean off
+use 6 5 0 up
+wait 8
+cmd /testforblock 0 5 0 create:belt facing=east,part=start
+cmd /testforblock 2 5 0 create:belt facing=east,part=pulley
+cmd /testforblock 6 5 0 create:belt facing=east,part=end
+cmd /tp @p 11 7 3 180 25
+wait 5
+use 9 5 0 up
+wait 8
+use 13 9 0 south
+wait 8
+cmd /tp @p 16 6 3 180 25
+wait 5
+use 16 4 0 south
+wait 8
+use 16 8 0 south
+wait 8
+cmd /tp @p 21 6 3 180 25
+wait 5
+use 19 5 0 south
+wait 8
+use 23 5 0 south
+wait 8
+cmd /testforblock 13 9 0 create:belt facing=east,part=end
+cmd /testforblock 16 8 0 create:belt part=end
+cmd /testforblock 23 5 0 create:belt facing=east,part=end
+cmd /setblock 0 5 -1 create:creative_motor facing=south replace {ScrollValue:-32}
+cmd /setblock 9 5 -1 create:creative_motor facing=south replace {ScrollValue:-32}
+cmd /setblock 16 4 -1 create:creative_motor facing=south replace {ScrollValue:32}
+cmd /setblock 19 4 0 create:creative_motor facing=up replace {ScrollValue:32}
+cmd /setblock 7 5 0 create:depot
+echo == items, dye, casings
+cmd /tp @p 11 7 3 180 25
+wait 5
+cmd /replaceitem entity @p slot.weapon.mainhand dye 5 1
+use 11 7 0 south
+wait 5
+cmd /testforblock 13 9 0 create:belt -1 {Dye:14b}
+cmd /tp @p 3 6 3 180 25
+wait 5
+cmd /replaceitem entity @p slot.weapon.mainhand create:andesite_casing 5
+use 1 5 0 south
+wait 3
+use 2 5 0 south
+wait 3
+cmd /replaceitem entity @p slot.weapon.mainhand create:brass_casing 5
+use 4 5 0 south
+wait 3
+use 5 5 0 south
+wait 3
+cmd /testforblock 1 5 0 create:belt -1 {Casing:2b}
+cmd /testforblock 5 5 0 create:belt -1 {Casing:1b}
+cmd /clear @p
+cmd /summon item 0.5 6.2 0.5 {Item:{id:"minecraft:stone",Count:40b},Motion:[0.0,0.0,0.0],PickupDelay:32767}
+cmd /summon item 9.5 6.2 0.5 {Item:{id:"minecraft:iron_ingot",Count:9b},Motion:[0.0,0.0,0.0],PickupDelay:32767}
+wait 28
+cmd /summon item 0.5 6.2 0.5 {Item:{id:"create:brass_ingot",Count:20b},Motion:[0.0,0.0,0.0],PickupDelay:32767}
+cmd /summon item 9.5 6.2 0.5 {Item:{id:"minecraft:potion",Count:1b,tag:{Potion:"minecraft:healing"}},Motion:[0.0,0.0,0.0],PickupDelay:32767}
+cmd /gamerule sendCommandFeedback false
+wait 20
+clean on
+shot c_level
+cmd /tp @p 11 8 4 180 20
+wait 10
+shot c_slope
+cmd /tp @p 19 6 4 180 5
+wait 10
+shot c_upright
+cmd /setblock 1 6 0 stone
+cmd /setblock 5 6 0 stone
+cmd /tp @p 3 6.5 3 180 30
+wait 10
+shot c_covers
+clean off
+cmd /gamerule sendCommandFeedback true
+echo == wrench: shorten, split; belt item: longer, joined again
+cmd /setblock 1 6 0 air
+cmd /setblock 5 6 0 air
+cmd /tp @p 23.75 5.2 3 180 31
+cmd /replaceitem entity @p slot.weapon.mainhand create:wrench
+wait 8
+hold
+wait 2
+hold off
+wait 8
+cmd /testforblock 23 5 0 air
+cmd /testforblock 22 5 0 create:belt facing=east,part=end
+cmd /tp @p 3 6 3 180 25
+wait 5
+use 3 5 0 up
+wait 8
+cmd /testforblock 3 5 0 create:belt facing=east,part=start
+cmd /testforblock 2 5 0 create:belt facing=east,part=end
+cmd /replaceitem entity @p slot.weapon.mainhand create:belt_connector 1
+cmd /tp @p 2.75 5.2 3 180 35
+wait 8
+hold
+wait 2
+hold off
+wait 8
+cmd /testforblock 2 5 0 create:belt facing=east,part=middle {Length:7,Index:2}
+cmd /testforblock 3 5 0 create:belt -1 {Length:7,Index:3}
+cmd /tp @p 22.75 5.2 3 180 31
+wait 8
+hold
+wait 2
+hold off
+wait 8
+cmd /testforblock 23 5 0 create:belt facing=east,part=end
+echo == the player is carried, up the slope too
+cmd /clear @p
+cmd /gamemode survival
+cmd /setblock 13 5 0 stone
+cmd /fill 14 9 -1 15 9 1 stone
+cmd /tp @p 9.5 6 0.5 180 0
+wait 10
+cmd /tp @p ~ ~ ~
+wait 40
+cmd /tp @p ~ ~ ~
+wait 80
+cmd /tp @p ~ ~ ~
+cmd /testfor @p[x=14,y=10,z=0,r=2]
+echo == broken by hand
+cmd /setblock 11 7 0 air
+wait 5
+cmd /testforblock 9 5 0 create:shaft
+cmd /testforblock 13 9 0 create:shaft
+cmd /testforblock 12 8 0 air
+quit

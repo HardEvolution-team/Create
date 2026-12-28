@@ -1,0 +1,68 @@
+gui off
+cap 260
+cmd /gamemode creative
+wait 10
+cmd /gamerule doDaylightCycle false
+cmd /gamerule doMobSpawning false
+cmd /gamerule sendCommandFeedback false
+cmd /gamerule maxCommandChainLength 1000000
+cmd /time set 6000
+cmd /tp @p 10 30 14 180 45
+fly
+wait 100
+stat empty
+cmd /reload
+wait 10
+cmd /function bench:floor0
+cmd /function bench:belts
+wait 20
+cmd /function bench:belt_items
+wait 20
+wait 50
+shot b4_belts
+stat belts
+jfr start
+wait 100
+jfr stop belts
+stat belts_2
+cmd /tp @p 212 26 16 180 45
+fly
+wait 100
+cmd /function bench:floor200
+cmd /function bench:machines
+wait 20
+wait 50
+shot b4_machines
+stat machines
+jfr start
+wait 100
+jfr stop machines
+stat machines_2
+cmd /tp @p 400 20 20 180 35
+fly
+wait 100
+cmd /function bench:floor400
+cmd /function bench:platform
+wait 20
+wait 50
+shot b4_platform
+stat platform
+jfr start
+wait 100
+jfr stop platform
+stat platform_2
+cmd /tp @p 600 9 6 180 35
+fly
+wait 100
+cmd /fill 600 4 0 671 75 0 create:cogwheel axis=z
+cmd /setblock 600 4 -1 create:creative_motor facing=south
+cmd /tp @p 636.5 38 46 180 0
+fly
+wait 100
+shot b4_cogs
+stat cogs
+jfr start
+wait 100
+jfr stop cogs
+stat cogs_2
+quit

@@ -1,0 +1,65 @@
+cmd /gamemode creative
+cmd /gamerule doDaylightCycle false
+cmd /gamerule sendCommandFeedback true
+cmd /time set 6000
+cmd /tp @p 5 7 8 180 25
+fly
+wait 50
+cmd /fill -6 3 -8 22 3 10 stone
+cmd /fill -6 4 -8 22 11 10 air
+cmd /clear @p
+cmd /setblock 0 4 0 create:creative_motor facing=up
+cmd /setblock 0 5 0 create:millstone
+cmd /setblock 2 5 0 create:millstone
+cmd /setblock 4 5 0 create:creative_motor facing=east
+cmd /setblock 5 5 0 create:mechanical_press facing=east
+cmd /setblock 6 5 0 create:shaft axis=x
+cmd /setblock 7 5 0 create:mechanical_press facing=west
+cmd /setblock 9 4 0 create:zinc_ore
+cmd /setblock 10 4 0 create:copper_ore
+cmd /setblock 11 4 0 create:zinc_block
+cmd /setblock 12 4 0 create:brass_block
+cmd /setblock 13 4 0 create:raw_zinc_block
+cmd /setblock 14 4 0 create:andesite_alloy_block
+cmd /setblock 9 5 0 iron_ore
+cmd /blockdata 0 5 0 {InputInventory:{Size:1,Items:[{Slot:0,id:"minecraft:gravel",Count:20b,Damage:0s}]}}
+cmd /summon item 5.5 4.1 0.5 {Item:{id:"minecraft:iron_ingot",Count:20b},Motion:[0.0,0.0,0.0],PickupDelay:32767}
+wait 30
+shot m_a
+cmd /tp @p 6 5.5 3 180 15
+cmd /gamerule sendCommandFeedback false
+wait 85
+shot m_press
+wait 10
+shot m_press2
+cmd /tp @p 1.5 6 3 180 25
+wait 20
+shot m_mill
+cmd /tp @p 12 6.5 4 180 30
+wait 20
+shot m_blocks
+cmd /gamerule sendCommandFeedback true
+echo == casing on a log
+cmd /gamemode survival
+cmd /setblock 9 4 5 log 0
+cmd /setblock 9 4 6 log 0
+cmd /replaceitem entity @p slot.weapon.mainhand create:andesite_alloy 2
+cmd /tp @p 9.5 4 8.5 180 20
+wait 10
+use 9 4 6
+wait 5
+cmd /testforblock 9 4 6 create:andesite_casing
+cmd /testfor @p {SelectedItem:{id:"create:andesite_alloy",Count:1b}}
+echo == millstone emptied by hand
+cmd /clear @p
+cmd /tp @p 0.5 4 3 180 0
+cmd /blockdata 0 5 0 {OutputInventory:{Size:9,Items:[{Slot:0,id:"minecraft:flint",Count:5b,Damage:0s}]}}
+wait 10
+use 0 5 0
+wait 5
+cmd /testfor @p {Inventory:[{id:"minecraft:flint"}]}
+cmd /gamemode creative
+gui on
+pages ^create:
+wait 20
+quit

@@ -1,0 +1,35 @@
+cmd /gamemode creative
+cmd /gamerule doDaylightCycle false
+cmd /gamerule sendCommandFeedback false
+cmd /time set 6000
+cmd /tp @p 21.5 6.5 3 180 25
+fly
+wait 20
+cmd /fill 10 3 -12 34 3 12 stone
+cmd /fill 10 4 -12 34 14 12 air
+cmd /fill 20 4 -2 22 4 0 create:fluid_tank default replace {Uninitialized:1b,Window:1b,TankContent:{FluidName:"milk",Amount:3000}}
+cmd /replaceitem entity @p slot.armor.head create:goggles
+cmd /replaceitem entity @p slot.weapon.mainhand create:fluid_tank 64
+cmd /tp @p 21.5 7 0.5 180 70
+wait 25
+use 21 4 -1
+wait 15
+cmd /gamerule sendCommandFeedback true
+echo == a whole layer: three times found
+cmd /testforblock 20 5 -2 create:fluid_tank
+cmd /testforblock 22 5 0 create:fluid_tank
+cmd /testforblock 21 5 -1 create:fluid_tank
+cmd /gamerule sendCommandFeedback false
+cmd /replaceitem entity @p slot.weapon.mainhand forge:bucketfilled 1 0 {FluidName:"honey",Amount:1000}
+cmd /tp @p 21.5 5 4 180 10
+wait 25
+shot h_tank
+cmd /setblock 26 4 0 create:spout default replace {ProcessingTicks:-1,Tank:{FluidName:"honey",Amount:700}}
+cmd /tp @p 26.5 4.2 3 180 20
+wait 25
+shot h_spout
+cmd /setblock 30 6 0 create:hose_pulley facing=south replace {Infinite:1b}
+cmd /tp @p 30.5 5.8 3 180 10
+wait 20
+shot h_hose
+quit

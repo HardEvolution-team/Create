@@ -1,0 +1,230 @@
+cmd /gamemode creative
+wait 10
+cmd /gamerule doDaylightCycle false
+cmd /gamerule sendCommandFeedback false
+cmd /time set 6000
+cmd /tp @p 10 8 8 180 25
+fly
+wait 30
+cmd /fill -6 3 -14 44 3 14 stone
+cmd /fill -6 4 -14 44 14 14 air
+cmd /clear @p
+echo == stones
+cmd /fill 0 4 -6 1 5 -6 create:asurine 
+cmd /fill 0 6 -6 1 7 -6 create:layered_asurine 
+cmd /fill 0 8 -6 0 10 -6 create:asurine_pillar axis=y
+cmd /setblock 1 8 -6 create:polished_cut_asurine
+cmd /setblock 1 9 -6 create:cut_asurine_bricks
+cmd /setblock 1 10 -6 create:small_asurine_bricks
+cmd /setblock 0 4 -4 create:cut_asurine_slab type=bottom
+cmd /setblock 1 4 -4 create:cut_asurine_stairs facing=north
+cmd /setblock 0 4 -3 create:cut_asurine_wall
+cmd /setblock 1 4 -3 create:cut_asurine_wall
+cmd /fill 3 4 -6 4 5 -6 create:crimsite 
+cmd /fill 3 6 -6 4 7 -6 create:layered_crimsite 
+cmd /fill 3 8 -6 3 10 -6 create:crimsite_pillar axis=y
+cmd /setblock 4 8 -6 create:polished_cut_crimsite
+cmd /setblock 4 9 -6 create:cut_crimsite_bricks
+cmd /setblock 4 10 -6 create:small_crimsite_bricks
+cmd /setblock 3 4 -4 create:cut_crimsite_slab type=bottom
+cmd /setblock 4 4 -4 create:cut_crimsite_stairs facing=north
+cmd /setblock 3 4 -3 create:cut_crimsite_wall
+cmd /setblock 4 4 -3 create:cut_crimsite_wall
+cmd /fill 6 4 -6 7 5 -6 create:limestone 
+cmd /fill 6 6 -6 7 7 -6 create:layered_limestone 
+cmd /fill 6 8 -6 6 10 -6 create:limestone_pillar axis=y
+cmd /setblock 7 8 -6 create:polished_cut_limestone
+cmd /setblock 7 9 -6 create:cut_limestone_bricks
+cmd /setblock 7 10 -6 create:small_limestone_bricks
+cmd /setblock 6 4 -4 create:cut_limestone_slab type=bottom
+cmd /setblock 7 4 -4 create:cut_limestone_stairs facing=north
+cmd /setblock 6 4 -3 create:cut_limestone_wall
+cmd /setblock 7 4 -3 create:cut_limestone_wall
+cmd /fill 9 4 -6 10 5 -6 create:ochrum 
+cmd /fill 9 6 -6 10 7 -6 create:layered_ochrum 
+cmd /fill 9 8 -6 9 10 -6 create:ochrum_pillar axis=y
+cmd /setblock 10 8 -6 create:polished_cut_ochrum
+cmd /setblock 10 9 -6 create:cut_ochrum_bricks
+cmd /setblock 10 10 -6 create:small_ochrum_bricks
+cmd /setblock 9 4 -4 create:cut_ochrum_slab type=bottom
+cmd /setblock 10 4 -4 create:cut_ochrum_stairs facing=north
+cmd /setblock 9 4 -3 create:cut_ochrum_wall
+cmd /setblock 10 4 -3 create:cut_ochrum_wall
+cmd /fill 12 4 -6 13 5 -6 create:scoria 
+cmd /fill 12 6 -6 13 7 -6 create:layered_scoria 
+cmd /fill 12 8 -6 12 10 -6 create:scoria_pillar axis=y
+cmd /setblock 13 8 -6 create:polished_cut_scoria
+cmd /setblock 13 9 -6 create:cut_scoria_bricks
+cmd /setblock 13 10 -6 create:small_scoria_bricks
+cmd /setblock 12 4 -4 create:cut_scoria_slab type=bottom
+cmd /setblock 13 4 -4 create:cut_scoria_stairs facing=north
+cmd /setblock 12 4 -3 create:cut_scoria_wall
+cmd /setblock 13 4 -3 create:cut_scoria_wall
+cmd /fill 15 4 -6 16 5 -6 create:scorchia 
+cmd /fill 15 6 -6 16 7 -6 create:layered_scorchia 
+cmd /fill 15 8 -6 15 10 -6 create:scorchia_pillar axis=y
+cmd /setblock 16 8 -6 create:polished_cut_scorchia
+cmd /setblock 16 9 -6 create:cut_scorchia_bricks
+cmd /setblock 16 10 -6 create:small_scorchia_bricks
+cmd /setblock 15 4 -4 create:cut_scorchia_slab type=bottom
+cmd /setblock 16 4 -4 create:cut_scorchia_stairs facing=north
+cmd /setblock 15 4 -3 create:cut_scorchia_wall
+cmd /setblock 16 4 -3 create:cut_scorchia_wall
+cmd /fill 18 4 -6 19 5 -6 create:veridium 
+cmd /fill 18 6 -6 19 7 -6 create:layered_veridium 
+cmd /fill 18 8 -6 18 10 -6 create:veridium_pillar axis=y
+cmd /setblock 19 8 -6 create:polished_cut_veridium
+cmd /setblock 19 9 -6 create:cut_veridium_bricks
+cmd /setblock 19 10 -6 create:small_veridium_bricks
+cmd /setblock 18 4 -4 create:cut_veridium_slab type=bottom
+cmd /setblock 19 4 -4 create:cut_veridium_stairs facing=north
+cmd /setblock 18 4 -3 create:cut_veridium_wall
+cmd /setblock 19 4 -3 create:cut_veridium_wall
+cmd /fill 22 4 -6 24 4 -6 create:granite_pillar axis=x
+cmd /fill 22 4 -4 22 4 -2 create:granite_pillar axis=z
+cmd /fill 24 4 -4 25 5 -2 create:diorite_pillar axis=x
+cmd /tp @p 5.5 8.5 1 180 15
+wait 60
+shot d_stone1
+cmd /tp @p 16 8.5 1 180 15
+wait 30
+shot d_stone2
+cmd /tp @p 24 7.5 1.5 180 30
+wait 30
+shot d_pillars
+echo == copper
+cmd /fill 0 4 4 5 4 9 create:copper_tiles 
+cmd /fill 1 5 5 4 5 8 create:copper_shingles 
+cmd /fill 8 4 4 10 4 6 create:copper_tiles 
+cmd /fill 8 5 4 10 5 4 create:copper_shingle_stairs facing=north
+cmd /fill 8 4 8 10 4 9 create:copper_tile_slab type=bottom
+cmd /fill 12 4 4 14 4 6 create:exposed_copper_tiles 
+cmd /fill 12 5 4 14 5 4 create:exposed_copper_shingle_stairs facing=north
+cmd /fill 12 4 8 14 4 9 create:exposed_copper_tile_slab type=bottom
+cmd /fill 16 4 4 18 4 6 create:weathered_copper_tiles 
+cmd /fill 16 5 4 18 5 4 create:weathered_copper_shingle_stairs facing=north
+cmd /fill 16 4 8 18 4 9 create:weathered_copper_tile_slab type=bottom
+cmd /fill 20 4 4 22 4 6 create:oxidized_copper_tiles 
+cmd /fill 20 5 4 22 5 4 create:oxidized_copper_shingle_stairs facing=north
+cmd /fill 20 4 8 22 4 9 create:oxidized_copper_tile_slab type=bottom
+cmd /tp @p 3 8.5 12.5 180 50
+wait 30
+shot d_copper
+cmd /tp @p 15 9 13 180 40
+wait 30
+shot d_copper2
+echo == glass
+cmd /fill -2 4 -12 -1 6 -12 create:framed_glass 
+cmd /fill -2 4 -10 -1 5 -10 create:framed_glass_pane 
+cmd /fill 1 4 -12 2 6 -12 create:horizontal_framed_glass 
+cmd /fill 1 4 -10 2 5 -10 create:horizontal_framed_glass_pane 
+cmd /fill 4 4 -12 5 6 -12 create:vertical_framed_glass 
+cmd /fill 4 4 -10 5 5 -10 create:vertical_framed_glass_pane 
+cmd /fill 7 4 -12 8 6 -12 create:tiled_glass 
+cmd /fill 7 4 -10 8 5 -10 create:tiled_glass_pane 
+cmd /fill 10 4 -12 11 6 -12 create:oak_window 
+cmd /fill 10 4 -10 11 5 -10 create:oak_window_pane 
+cmd /fill 13 4 -12 14 6 -12 create:spruce_window 
+cmd /fill 13 4 -10 14 5 -10 create:spruce_window_pane 
+cmd /fill 16 4 -12 17 6 -12 create:birch_window 
+cmd /fill 16 4 -10 17 5 -10 create:birch_window_pane 
+cmd /fill 19 4 -12 20 6 -12 create:jungle_window 
+cmd /fill 19 4 -10 20 5 -10 create:jungle_window_pane 
+cmd /fill 22 4 -12 23 6 -12 create:acacia_window 
+cmd /fill 22 4 -10 23 5 -10 create:acacia_window_pane 
+cmd /fill 25 4 -12 26 6 -12 create:dark_oak_window 
+cmd /fill 25 4 -10 26 5 -10 create:dark_oak_window_pane 
+cmd /fill 28 4 -12 29 6 -12 create:ornate_iron_window 
+cmd /fill 28 4 -10 29 5 -10 create:ornate_iron_window_pane 
+cmd /fill 31 4 -12 32 6 -12 create:industrial_iron_window 
+cmd /fill 31 4 -10 32 5 -10 create:industrial_iron_window_pane 
+cmd /fill 34 4 -12 35 6 -12 create:weathered_iron_window 
+cmd /fill 34 4 -10 35 5 -10 create:weathered_iron_window_pane 
+cmd /tp @p 6 7 -6.8 180 20
+wait 30
+shot d_glass1
+cmd /tp @p 17 7 -6.8 180 20
+wait 30
+shot d_glass2
+cmd /tp @p 28 7 -6.8 180 20
+wait 30
+shot d_glass3
+echo == doors
+cmd /setblock 26 4 4 create:andesite_door facing=north,half=lower,hinge=left,open=false,powered=false
+cmd /setblock 26 5 4 create:andesite_door facing=north,half=upper,hinge=right,open=false,powered=false
+cmd /setblock 28 4 4 create:andesite_door facing=north,half=lower,hinge=left,open=true,powered=false
+cmd /setblock 28 5 4 create:andesite_door facing=north,half=upper,hinge=left,open=false,powered=false
+cmd /setblock 30 4 4 create:brass_door facing=north,half=lower,hinge=left,open=false,powered=false
+cmd /setblock 30 5 4 create:brass_door facing=north,half=upper,hinge=right,open=false,powered=false
+cmd /setblock 32 4 4 create:brass_door facing=north,half=lower,hinge=left,open=true,powered=false
+cmd /setblock 32 5 4 create:brass_door facing=north,half=upper,hinge=left,open=false,powered=false
+cmd /setblock 34 4 4 create:copper_door facing=north,half=lower,hinge=left,open=false,powered=false
+cmd /setblock 34 5 4 create:copper_door facing=north,half=upper,hinge=right,open=false,powered=false
+cmd /setblock 36 4 4 create:copper_door facing=north,half=lower,hinge=left,open=true,powered=false
+cmd /setblock 36 5 4 create:copper_door facing=north,half=upper,hinge=left,open=false,powered=false
+cmd /setblock 38 4 4 create:train_door facing=north,half=lower,hinge=left,open=false,powered=false
+cmd /setblock 38 5 4 create:train_door facing=north,half=upper,hinge=right,open=false,powered=false
+cmd /setblock 40 4 4 create:train_door facing=north,half=lower,hinge=left,open=true,powered=false
+cmd /setblock 40 5 4 create:train_door facing=north,half=upper,hinge=left,open=false,powered=false
+cmd /setblock 42 4 4 create:framed_glass_door facing=north,half=lower,hinge=left,open=false,powered=false
+cmd /setblock 42 5 4 create:framed_glass_door facing=north,half=upper,hinge=right,open=false,powered=false
+cmd /setblock 44 4 4 create:framed_glass_door facing=north,half=lower,hinge=left,open=true,powered=false
+cmd /setblock 44 5 4 create:framed_glass_door facing=north,half=upper,hinge=left,open=false,powered=false
+cmd /tp @p 35 6.5 -0.5 0 10
+wait 60
+shot d_doors
+cmd /fill 26 4 9 27 6 9 create:andesite_casing 
+cmd /fill 26 4 8 26 6 8 create:andesite_ladder facing=north
+cmd /fill 27 4 8 28 5 8 create:andesite_bars 
+cmd /fill 29 4 9 30 6 9 create:andesite_casing 
+cmd /fill 29 4 8 29 6 8 create:brass_ladder facing=north
+cmd /fill 30 4 8 31 5 8 create:brass_bars 
+cmd /fill 32 4 9 33 6 9 create:andesite_casing 
+cmd /fill 32 4 8 32 6 8 create:copper_ladder facing=north
+cmd /fill 33 4 8 34 5 8 create:copper_bars 
+cmd /setblock 36 4 8 create:train_trapdoor facing=north,half=bottom,open=false
+cmd /setblock 37 4 8 create:framed_glass_trapdoor facing=north,half=bottom,open=true
+cmd /fill 39 4 8 40 5 9 create:railway_casing 
+cmd /setblock 42 4 8 create:rose_quartz_tiles
+cmd /setblock 43 4 8 create:industrial_iron_block
+cmd /setblock 43 5 8 create:weathered_iron_block
+cmd /fill 26 4 1 42 5 6 air
+cmd /tp @p 35 7 2.5 0 20
+wait 30
+shot d_metal
+echo == vault, seats
+cmd /fill -6 4 -14 44 14 14 air
+cmd /fill 0 4 0 8 6 2 create:item_vault axis=x,large=false replace {Uninitialized:1b}
+cmd /fill 12 4 0 13 5 3 create:item_vault axis=z,large=false replace {Uninitialized:1b}
+cmd /fill 16 4 0 16 4 2 create:item_vault axis=z,large=false replace {Uninitialized:1b}
+cmd /setblock 0 4 6 create:white_seat
+cmd /setblock 1 4 6 create:orange_seat
+cmd /setblock 2 4 6 create:magenta_seat
+cmd /setblock 3 4 6 create:light_blue_seat
+cmd /setblock 4 4 6 create:yellow_seat
+cmd /setblock 5 4 6 create:lime_seat
+cmd /setblock 6 4 6 create:pink_seat
+cmd /setblock 7 4 6 create:gray_seat
+cmd /setblock 8 4 6 create:light_gray_seat
+cmd /setblock 9 4 6 create:cyan_seat
+cmd /setblock 10 4 6 create:purple_seat
+cmd /setblock 11 4 6 create:blue_seat
+cmd /setblock 12 4 6 create:brown_seat
+cmd /setblock 13 4 6 create:green_seat
+cmd /setblock 14 4 6 create:red_seat
+cmd /setblock 15 4 6 create:black_seat
+cmd /summon pig 3.5 6 6.5
+wait 40
+cmd /tp @p 7 8.5 9.5 180 35
+wait 30
+shot d_vault
+cmd /tp @p 14 8 -5 0 35
+wait 30
+shot d_vault2
+cmd /tp @p 6.5 5 8 180 30
+wait 10
+use 6 4 6
+wait 20
+shot d_sit
+cmd /testfor @e[type=archaiclib:seat,c=2]
+quit

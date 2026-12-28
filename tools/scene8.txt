@@ -1,0 +1,152 @@
+cmd /gamemode creative
+wait 10
+cmd /gamerule doDaylightCycle false
+cmd /gamerule sendCommandFeedback true
+cmd /time set 6000
+cmd /tp @p 5 7 8 180 25
+fly
+wait 30
+cmd /fill -6 3 -8 30 3 10 stone
+cmd /fill -6 4 -8 30 12 10 air
+cmd /clear @p
+echo == funnels by hand: on a chest without opening it, sneaking = the other way, above a belt
+cmd /setblock 0 4 0 chest
+cmd /setblock 3 4 0 chest
+cmd /setblock 6 5 0 chest
+cmd /setblock 6 4 1 create:depot
+cmd /replaceitem entity @p slot.weapon.mainhand create:andesite_funnel 16
+cmd /tp @p 0.5 4 4 180 21
+wait 7
+hold
+wait 2
+hold off
+wait 7
+cmd /tp @p 6.5 5 4 180 21
+wait 7
+hold
+wait 2
+hold off
+wait 7
+cmd /tp @p 3.5 4 4 180 21
+sneak on
+wait 7
+hold
+wait 2
+hold off
+wait 7
+sneak off
+wait 3
+cmd /testforblock 0 4 1 create:andesite_funnel extracting=true,facing=south
+cmd /testforblock 3 4 1 create:andesite_funnel extracting=false,facing=south
+cmd /testforblock 6 5 1 create:andesite_belt_funnel facing=south,shape=pushing
+cmd /replaceitem entity @p slot.weapon.mainhand create:wrench
+wait 3
+use 3 4 1
+wait 5
+cmd /testforblock 3 4 1 create:andesite_funnel extracting=true,facing=south
+use 3 4 1
+echo == chutes by hand: slanting onto the side of another, bent, window
+cmd /setblock 10 4 0 create:chute
+cmd /replaceitem entity @p slot.weapon.mainhand create:chute 16
+cmd /tp @p 14.5 4 0.5 90 15
+wait 7
+hold
+wait 2
+hold off
+wait 7
+cmd /testforblock 11 5 0 create:chute facing=east,shape=intersection
+cmd /testforblock 10 4 0 create:chute facing=down,shape=intersection
+cmd /setblock 13 4 0 create:chute
+cmd /setblock 14 5 0 create:chute
+cmd /tp @p 17 4 0.5 90 18
+wait 7
+hold
+wait 2
+hold off
+wait 7
+cmd /testforblock 14 5 0 create:chute facing=east
+cmd /setblock 15 6 0 create:chute facing=east,shape=normal
+wait 4
+cmd /testforblock 14 5 0 create:chute facing=east,shape=normal
+cmd /setblock 17 6 0 chest 0 replace {Items:[{Slot:0b,id:"minecraft:apple",Count:64b}]}
+cmd /setblock 17 5 0 create:chute
+cmd /setblock 17 4 0 create:chute
+cmd /replaceitem entity @p slot.weapon.mainhand create:wrench
+cmd /tp @p 17.5 5 4 180 10
+wait 5
+use 17 5 0 south
+wait 5
+cmd /testforblock 17 5 0 create:chute facing=down,shape=window
+echo == a line with tunnels
+cmd /clear @p
+cmd /setblock 20 5 0 create:shaft axis=z
+cmd /setblock 27 5 0 create:shaft axis=z
+cmd /replaceitem entity @p slot.weapon.mainhand create:belt_connector 1
+cmd /tp @p 23.5 7 3 180 40
+wait 5
+use 20 5 0
+wait 4
+use 27 5 0
+wait 8
+cmd /testforblock 27 5 0 create:belt facing=east,part=end
+cmd /setblock 20 5 -1 create:creative_motor facing=south replace {ScrollValue:-32}
+cmd /setblock 23 5 1 create:depot
+cmd /setblock 19 6 0 chest 0 replace {Items:[{Slot:0b,id:"minecraft:apple",Count:64b},{Slot:1b,id:"minecraft:iron_ingot",Count:64b}]}
+cmd /setblock 28 6 0 chest
+wait 5
+cmd /setblock 20 6 0 create:andesite_belt_funnel facing=east,shape=extended
+cmd /setblock 27 6 0 create:andesite_belt_funnel facing=west,shape=retracted
+cmd /replaceitem entity @p slot.weapon.mainhand create:andesite_tunnel 8
+cmd /tp @p 23.5 7 3 180 40
+wait 5
+use 21 5 0 up
+wait 3
+use 22 5 0 up
+wait 3
+use 23 5 0 up
+wait 3
+cmd /tp @p 25.5 7 3 180 40
+wait 4
+use 25 5 0 up
+wait 8
+cmd /testforblock 21 5 0 create:belt -1 {Casing:2b}
+cmd /testforblock 21 6 0 create:andesite_tunnel axis=x,shape=window
+cmd /testforblock 23 6 0 create:andesite_tunnel axis=x,shape=t_left
+cmd /testforblock 25 6 0 create:andesite_tunnel axis=x,shape=straight
+cmd /clear @p
+cmd /gamerule sendCommandFeedback false
+cmd /tp @p 23.5 7.5 5 180 14
+wait 30
+clean on
+shot d_line
+cmd /tp @p 27.5 7.5 3 120 22
+wait 8
+shot d_line_end
+cmd /tp @p 3.5 6 4.5 180 15
+wait 10
+shot d_funnels
+cmd /tp @p 14 6.5 5 180 20
+wait 10
+shot d_chutes
+cmd /tp @p 14 6 -4 0 15
+wait 10
+shot d_chutes_back
+cmd /setblock 0 5 0 create:andesite_funnel facing=up,extracting=false
+cmd /setblock 3 6 -1 stone
+cmd /setblock 3 5 -1 create:andesite_funnel facing=down,extracting=true
+cmd /setblock 1 5 0 redstone_block
+cmd /tp @p 1.8 6 4 180 18
+wait 10
+shot d_vertical
+clean off
+cmd /gamerule sendCommandFeedback true
+echo == items arrive; only a stack is divided, the funnel puts single items on
+cmd /setblock 19 6 0 air
+cmd /setblock 20 6 0 air
+wait 30
+cmd /summon item 20.5 6.6 0.5 {Item:{id:"minecraft:coal",Count:5b}}
+wait 60
+cmd /testforblock 28 6 0 chest -1 {Items:[{id:"minecraft:apple"}]}
+cmd /testforblock 23 5 1 create:depot -1 {HeldItem:{Item:{id:"minecraft:coal",Count:1b}}}
+wait 20
+quit

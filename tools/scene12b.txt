@@ -1,0 +1,62 @@
+cmd /gamemode creative
+cmd /gamerule doDaylightCycle false
+cmd /gamerule sendCommandFeedback false
+cmd /time set 6000
+cmd /tp @p 5 7 8 180 25
+fly
+wait 30
+cmd /fill -6 3 -12 34 3 12 stone
+cmd /fill -6 4 -12 34 14 12 air
+cmd /setblock 0 4 0 create:honey
+cmd /setblock 8 4 0 create:chocolate
+cmd /setblock 14 4 0 create:fluid_pipe
+cmd /setblock 15 4 0 create:fluid_pipe
+cmd /setblock 16 4 0 create:fluid_pipe
+cmd /setblock 17 4 0 create:fluid_pipe
+cmd /setblock 14 4 2 create:glass_fluid_pipe axis=x
+cmd /setblock 15 4 2 create:glass_fluid_pipe axis=x
+cmd /setblock 16 4 2 create:encased_fluid_pipe default replace {Sides:48b}
+cmd /setblock 17 4 2 create:encased_fluid_pipe default replace {Sides:48b}
+cmd /setblock 8 4 4 create:honey
+cmd /fill 7 4 3 9 4 5 stone 0 keep
+cmd /tp @p 5 11 10 180 45
+wait 70
+shot g_blocks
+cmd /tp @p 15.5 7 5 180 45
+wait 20
+shot g_rows
+echo == by hand: a layer of tanks, windows, glass pipe, casing
+cmd /fill 20 4 -2 22 4 0 create:fluid_tank default replace {Uninitialized:1b,Window:1b}
+cmd /clear @p
+cmd /replaceitem entity @p slot.weapon.mainhand create:fluid_tank 64
+cmd /tp @p 21.5 7.5 1.5 180 58
+wait 20
+use 21 4 -1
+wait 20
+shot g_layer
+cmd /replaceitem entity @p slot.weapon.mainhand create:wrench
+cmd /tp @p 21.5 5.5 3 180 25
+wait 15
+use 21 4 0
+wait 15
+shot g_windows
+cmd /fill 14 4 2 17 4 2 air
+cmd /tp @p 15.5 6 2.5 180 45
+wait 10
+use 15 4 0
+wait 10
+cmd /replaceitem entity @p slot.weapon.mainhand create:copper_casing
+wait 10
+use 16 4 0
+wait 15
+shot g_glass
+cmd /replaceitem entity @p slot.weapon.mainhand forge:bucketfilled 1 0 {FluidName:"honey",Amount:1000}
+cmd /replaceitem entity @p slot.weapon.offhand create:builders_tea
+cmd /replaceitem entity @p slot.hotbar.4 create:sweet_roll
+cmd /replaceitem entity @p slot.hotbar.5 create:honeyed_apple
+cmd /replaceitem entity @p slot.hotbar.6 create:bar_of_chocolate
+cmd /replaceitem entity @p slot.head create:goggles
+cmd /tp @p 21.5 5.5 3 180 25
+wait 25
+shot g_goggles
+quit

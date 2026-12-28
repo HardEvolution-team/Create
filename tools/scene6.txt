@@ -1,0 +1,107 @@
+cmd /gamemode creative
+wait 10
+cmd /gamerule doDaylightCycle false
+cmd /gamerule sendCommandFeedback true
+cmd /time set 6000
+cmd /tp @p 5 7 8 180 25
+fly
+wait 50
+cmd /fill -6 3 -8 26 3 10 stone
+cmd /fill -6 4 -8 26 11 10 air
+cmd /clear @p
+cmd /setblock 0 4 0 create:blaze_burner blaze=kindled replace {fuelLevel:1,burnTimeRemaining:9000,Facing:0}
+cmd /setblock 0 5 0 create:basin
+cmd /setblock 0 7 0 create:mechanical_mixer
+cmd /setblock 1 7 0 create:cogwheel axis=y
+cmd /setblock 1 8 0 create:creative_motor facing=down
+cmd /blockdata 1 8 0 {ScrollValue:32}
+cmd /setblock 3 4 0 create:blaze_burner blaze=seething replace {fuelLevel:2,burnTimeRemaining:3000,Facing:0}
+cmd /setblock 3 5 0 create:basin default replace {InputTanks:[{FluidName:"water",Amount:600},{FluidName:"lava",Amount:300}],InputItems:{Size:9,Items:[{Slot:0,id:"minecraft:apple",Count:9b,Damage:0s},{Slot:1,id:"minecraft:stone",Count:3b,Damage:0s}]}}
+cmd /setblock 5 4 0 create:blaze_burner blaze=smouldering replace {Facing:0,Goggles:1b}
+cmd /setblock 7 4 0 create:blaze_burner blaze=kindled replace {fuelLevel:1,burnTimeRemaining:9000,Facing:0}
+cmd /setblock 9 4 0 create:blaze_burner
+cmd /setblock 11 4 0 create:depot
+cmd /setblock 11 6 0 create:mechanical_press facing=east
+cmd /setblock 10 6 0 create:creative_motor facing=east
+cmd /setblock 13 4 0 create:depot default replace {HeldItem:{Item:{id:"minecraft:stone",Count:20b},Pos:0.5f}}
+cmd /blockdata 13 4 0 {OutputBuffer:{Size:8,Items:[{Slot:0,id:"create:iron_sheet",Count:4b},{Slot:3,id:"create:blaze_cake",Count:1b}]}}
+cmd /setblock 15 5 0 create:basin
+cmd /setblock 15 4 1 create:depot
+cmd /blockdata 0 5 0 {InputItems:{Size:9,Items:[{Slot:0,id:"create:copper_ingot",Count:16b,Damage:0s},{Slot:1,id:"create:zinc_ingot",Count:16b,Damage:0s}]}}
+wait 30
+cmd /tp @p 1.5 5.6 4 180 12
+cmd /gamerule sendCommandFeedback false
+clean on
+wait 40
+shot b_mix
+cmd /tp @p 2.5 7.5 2.5 180 50
+fly
+wait 20
+shot b_inside
+cmd /tp @p 7 5 3.5 180 15
+wait 20
+shot b_burners
+clean off
+cmd /gamerule sendCommandFeedback true
+echo == iron put on the depot by hand
+cmd /gamemode survival
+cmd /replaceitem entity @p slot.weapon.mainhand iron_ingot 3
+cmd /tp @p 11.5 4 2.8 180 35
+wait 10
+use 11 4 0 up
+clean on
+wait 30
+shot b_depot
+cmd /tp @p 13.5 4 2 180 45
+wait 10
+shot b_depot2
+clean off
+cmd /tp @p 11.5 4 2.8 180 35
+wait 60
+cmd /testforblock 11 4 0 create:depot
+cmd /testfor @p {SelectedItemSlot:0}
+wait 160
+echo == sheets taken back
+use 11 4 0 up
+wait 5
+cmd /testfor @p {Inventory:[{id:"create:iron_sheet"}]}
+cmd /clear @p
+echo == coal for the blaze
+cmd /replaceitem entity @p slot.weapon.mainhand coal 2
+cmd /tp @p 5.5 4 2.8 180 35
+wait 10
+use 5 4 0
+wait 5
+cmd /testforblock 5 4 0 create:blaze_burner blaze=kindled
+cmd /testfor @p {SelectedItem:{id:"minecraft:coal",Count:1b}}
+echo == water bucket into the basin
+cmd /clear @p
+cmd /replaceitem entity @p slot.weapon.mainhand water_bucket 1
+cmd /tp @p 15.5 4 3.5 180 -5
+wait 10
+use 15 5 0
+wait 5
+cmd /testfor @p {SelectedItem:{id:"minecraft:bucket"}}
+cmd /testforblock 15 5 0 create:basin facing=south
+echo == press placed over the basin
+cmd /clear @p
+cmd /replaceitem entity @p slot.weapon.mainhand create:mechanical_press 1
+use 15 5 0 up
+wait 5
+cmd /testforblock 15 7 0 create:mechanical_press
+cmd /gamemode creative
+wait 10
+cmd /gamerule sendCommandFeedback false
+cmd /clear @p
+cmd /replaceitem entity @p slot.hotbar.0 create:basin
+cmd /replaceitem entity @p slot.hotbar.1 create:mechanical_mixer
+cmd /replaceitem entity @p slot.hotbar.2 create:blaze_burner
+cmd /replaceitem entity @p slot.hotbar.3 create:empty_blaze_burner
+cmd /replaceitem entity @p slot.hotbar.4 create:depot
+cmd /replaceitem entity @p slot.hotbar.5 create:blaze_cake
+cmd /replaceitem entity @p slot.armor.head create:goggles
+cmd /tp @p 3.5 5 3.3 180 10
+gui on
+wait 40
+shot b_goggles
+quit

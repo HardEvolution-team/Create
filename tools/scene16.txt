@@ -1,0 +1,71 @@
+cmd /gamemode creative
+wait 10
+cmd /gamerule doDaylightCycle false
+cmd /gamerule sendCommandFeedback false
+cmd /time set 6000
+cmd /tp @p 5 8 8 180 25
+fly
+wait 30
+cmd /fill -14 3 -20 50 3 14 stone
+cmd /fill -14 4 -20 50 16 14 air
+cmd /clear @p
+echo == static
+cmd /setblock 0 4 0 create:mechanical_piston facing=south,axis_along_first=true
+cmd /setblock 0 4 -1 create:piston_extension_pole facing=south
+cmd /setblock 2 4 0 create:sticky_mechanical_piston facing=up
+cmd /setblock 4 6 0 create:rope_pulley axis=x
+cmd /setblock 6 6 0 create:elevator_pulley facing=south
+cmd /setblock 8 4 0 create:gantry_shaft facing=east
+cmd /setblock 9 4 0 create:gantry_shaft facing=east
+cmd /setblock 9 5 0 create:gantry_carriage facing=up,axis_along_first=false
+cmd /setblock 11 4 0 create:portable_storage_interface facing=up
+cmd /setblock 12 4 0 create:portable_fluid_interface facing=up
+cmd /setblock 14 4 0 create:contraption_controls facing=south
+cmd /setblock 0 4 -4 create:weighted_ejector facing=south
+cmd /setblock 2 4 -4 create:cuckoo_clock facing=south
+cmd /setblock 4 4 -4 create:peculiar_bell attachment=floor,facing=south
+cmd /setblock 6 4 -4 create:haunted_bell attachment=floor,facing=east
+cmd /setblock 8 4 -4 create:metal_girder axis=y
+cmd /setblock 8 5 -4 create:metal_girder axis=x
+cmd /setblock 9 5 -4 create:metal_girder axis=x
+cmd /setblock 10 5 -4 create:metal_girder_encased_shaft axis=z
+cmd /setblock 12 4 -4 create:andesite_scaffolding
+cmd /setblock 12 5 -4 create:brass_scaffolding
+cmd /setblock 12 6 -4 create:copper_scaffolding
+cmd /setblock 14 4 -4 stone
+cmd /setblock 14 5 -4 create:placard face=floor,facing=south replace {Item:{id:"minecraft:diamond",Count:1b,Damage:0s}}
+cmd /setblock 15 4 -4 stone
+cmd /setblock 15 4 -3 create:placard face=wall,facing=south replace {Item:{id:"minecraft:apple",Count:1b,Damage:0s}}
+cmd /setblock 0 4 -8 create:cardboard_block axis=x
+cmd /setblock 1 4 -8 create:bound_cardboard_block axis=z
+cmd /setblock 2 4 -8 create:experience_block
+cmd /setblock 3 4 -8 create:refined_radiance_casing
+cmd /setblock 4 4 -8 create:shadow_steel_casing
+cmd /setblock 6 4 -8 create:encased_fan facing=up
+cmd /setblock 6 5 -8 create:nozzle facing=up
+cmd /setblock 8 4 -8 create:linear_chassis axis=x
+cmd /setblock 9 4 -8 create:radial_chassis axis=y
+cmd /setblock 10 4 -8 create:sticker facing=up
+cmd /setblock 11 4 -8 create:windmill_bearing facing=up
+cmd /setblock 12 4 -8 create:clockwork_bearing facing=up
+cmd /setblock 13 4 -8 stone
+cmd /setblock 13 4 -7 create:mechanical_harvester facing=south
+cmd /setblock 14 4 -8 stone
+cmd /setblock 14 4 -7 create:mechanical_plough facing=south
+cmd /setblock 0 4 3 create:controller_rail shape=east_west
+cmd /setblock 1 4 3 create:cart_assembler shape=east_west,powered=false,backwards=false
+cmd /setblock 2 4 3 create:elevator_contact facing=south,calling=true,powering=true
+cmd /setblock 4 4 3 create:white_sail facing=up
+cmd /setblock 5 4 3 create:sail_frame facing=up
+clean
+cmd /tp @p 3 8 6 180 35
+wait 60
+shot e_left
+cmd /tp @p 12 8 6 180 35
+wait 10
+shot e_right
+cmd /tp @p 5 7.5 -1 180 35
+wait 10
+shot e_back
+echo == recipes
+quit

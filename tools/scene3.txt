@@ -1,0 +1,89 @@
+cmd /gamemode creative
+cmd /gamerule doDaylightCycle false
+cmd /gamerule sendCommandFeedback true
+cmd /time set 6000
+cmd /tp @p 3 12 5 180 40
+fly
+wait 50
+cmd /fill -6 3 -8 22 3 10 stone
+cmd /fill -6 4 -8 22 9 10 air
+cmd /clear @p
+wait 5
+echo == slider keeps the direction
+cmd /setblock 0 5 0 create:creative_motor facing=east
+cmd /tp @p 0.45 6.5 0.5 -90 89
+wait 20
+hold on
+wait 16
+shot n_slider
+hold off
+release 97 125 1
+wait 10
+cmd /testforblock 0 5 0 create:creative_motor * {ScrollValue:16}
+echo == slider sets a value
+hold on
+wait 16
+release 5000 5000 1
+hold off
+wait 10
+cmd /testforblock 0 5 0 create:creative_motor * {ScrollValue:256}
+wait 5
+echo == wrench turns, sneak takes
+cmd /setblock 3 5 0 create:shaft axis=x
+cmd /setblock 5 5 0 create:cogwheel axis=x
+cmd /setblock 7 5 0 create:andesite_encased_shaft axis=y
+cmd /setblock 5 5 2 create:andesite_encased_cogwheel axis=y,bottom_shaft=false,top_shaft=false
+cmd /setblock 7 5 2 create:brass_encased_large_cogwheel axis=y,bottom_shaft=false,top_shaft=false
+cmd /tp @p 5 7 1 180 60
+cmd /replaceitem entity @p slot.weapon.mainhand create:wrench
+wait 15
+use 3 5 0
+use 5 5 2
+wait 5
+cmd /testforblock 3 5 0 create:shaft axis=z
+cmd /testforblock 5 5 2 create:andesite_encased_cogwheel axis=y,bottom_shaft=false,top_shaft=true
+wait 5
+cmd /gamemode survival
+sneak on
+wait 10
+use 5 5 0
+use 7 5 0
+use 7 5 2
+wait 5
+sneak off
+wait 5
+cmd /testforblock 5 5 0 air
+cmd /testforblock 7 5 0 create:shaft axis=y
+cmd /testforblock 7 5 2 create:large_cogwheel axis=y
+cmd /testfor @p {Inventory:[{id:"create:cogwheel"}]}
+cmd /gamemode creative
+wait 5
+echo == casing on shaft and cog
+cmd /setblock 5 5 0 create:cogwheel axis=y
+cmd /setblock 5 4 0 create:shaft axis=y
+cmd /replaceitem entity @p slot.weapon.mainhand create:brass_casing 3
+fly
+cmd /tp @p 5 7 1 180 60
+wait 15
+use 7 5 0
+use 5 5 0
+wait 5
+cmd /testforblock 7 5 0 create:brass_encased_shaft axis=y
+cmd /testforblock 5 5 0 create:brass_encased_cogwheel axis=y,bottom_shaft=true,top_shaft=false
+cmd /testfor @p {SelectedItem:{id:"create:brass_casing",Count:3b}}
+echo == goggles
+cmd /replaceitem entity @p slot.weapon.mainhand create:goggles
+wait 5
+rclick
+wait 5
+cmd /testfor @p {Inventory:[{Slot:103b,id:"create:goggles"}]}
+echo == placement
+cmd /replaceitem entity @p slot.weapon.mainhand create:large_cogwheel 4
+cmd /setblock 3 5 2 create:rotation_speed_controller axis=x
+wait 10
+use 3 5 2
+wait 5
+cmd /testforblock 3 6 2 create:large_cogwheel axis=z
+wait 5
+shot n_end
+quit

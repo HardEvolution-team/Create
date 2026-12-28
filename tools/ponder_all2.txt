@@ -1,0 +1,502 @@
+wait 20
+ccmd ponder gantry_shaft 1 35%
+wait 9
+shot q_Gantry_redstone_35
+ccmd ponder gantry_shaft 1 80%
+wait 9
+shot q_Gantry_redstone_80
+ccmd ponder gantry_shaft 2 35%
+wait 9
+shot q_Gantry_direction_35
+ccmd ponder gantry_shaft 2 80%
+wait 9
+shot q_Gantry_direction_80
+ccmd ponder gantry_shaft 3 35%
+wait 9
+shot q_Gantry_subgantry_35
+ccmd ponder gantry_shaft 3 80%
+wait 9
+shot q_Gantry_subgantry_80
+ccmd ponder cart_assembler 0 35%
+wait 9
+shot q_CartAssembler_anchor_35
+ccmd ponder cart_assembler 0 80%
+wait 9
+shot q_CartAssembler_anchor_80
+ccmd ponder cart_assembler 1 35%
+wait 9
+shot q_CartAssembler_modes_35
+ccmd ponder cart_assembler 1 80%
+wait 9
+shot q_CartAssembler_modes_80
+ccmd ponder cart_assembler 2 35%
+wait 9
+shot q_CartAssembler_dual_35
+ccmd ponder cart_assembler 2 80%
+wait 9
+shot q_CartAssembler_dual_80
+ccmd ponder cart_assembler 3 35%
+wait 9
+shot q_CartAssembler_rails_35
+ccmd ponder cart_assembler 3 80%
+wait 9
+shot q_CartAssembler_rails_80
+ccmd ponder portable_storage_interface 0 35%
+wait 9
+shot q_MovementActor_psiTransfer_35
+ccmd ponder portable_storage_interface 0 80%
+wait 9
+shot q_MovementActor_psiTransfer_80
+ccmd ponder portable_storage_interface 1 35%
+wait 9
+shot q_MovementActor_psiRedstone_35
+ccmd ponder portable_storage_interface 1 80%
+wait 9
+shot q_MovementActor_psiRedstone_80
+ccmd ponder redstone_contact 0 35%
+wait 9
+shot q_Redstone_contact_35
+ccmd ponder redstone_contact 0 80%
+wait 9
+shot q_Redstone_contact_80
+ccmd ponder mechanical_saw 0 35%
+wait 9
+shot q_MechanicalSaw_processing_35
+ccmd ponder mechanical_saw 0 80%
+wait 9
+shot q_MechanicalSaw_processing_80
+ccmd ponder mechanical_saw 1 35%
+wait 9
+shot q_MechanicalSaw_treeCutting_35
+ccmd ponder mechanical_saw 1 80%
+wait 9
+shot q_MechanicalSaw_treeCutting_80
+ccmd ponder mechanical_saw 2 35%
+wait 9
+shot q_MechanicalSaw_contraption_35
+ccmd ponder mechanical_saw 2 80%
+wait 9
+shot q_MechanicalSaw_contraption_80
+ccmd ponder mechanical_drill 0 35%
+wait 9
+shot q_MechanicalDrill_breaker_35
+ccmd ponder mechanical_drill 0 80%
+wait 9
+shot q_MechanicalDrill_breaker_80
+ccmd ponder mechanical_drill 1 35%
+wait 9
+shot q_MechanicalDrill_contraption_35
+ccmd ponder mechanical_drill 1 80%
+wait 9
+shot q_MechanicalDrill_contraption_80
+ccmd ponder deployer 0 35%
+wait 9
+shot q_Deployer_filter_35
+ccmd ponder deployer 0 80%
+wait 9
+shot q_Deployer_filter_80
+ccmd ponder deployer 1 35%
+wait 9
+shot q_Deployer_modes_35
+ccmd ponder deployer 1 80%
+wait 9
+shot q_Deployer_modes_80
+ccmd ponder deployer 2 35%
+wait 9
+shot q_Deployer_processing_35
+ccmd ponder deployer 2 80%
+wait 9
+shot q_Deployer_processing_80
+ccmd ponder deployer 3 35%
+wait 9
+shot q_Deployer_redstone_35
+ccmd ponder deployer 3 80%
+wait 9
+shot q_Deployer_redstone_80
+ccmd ponder deployer 4 35%
+wait 9
+shot q_Deployer_contraption_35
+ccmd ponder deployer 4 80%
+wait 9
+shot q_Deployer_contraption_80
+ccmd ponder mechanical_harvester 0 35%
+wait 9
+shot q_MovementActor_harvester_35
+ccmd ponder mechanical_harvester 0 80%
+wait 9
+shot q_MovementActor_harvester_80
+ccmd ponder mechanical_plough 0 35%
+wait 9
+shot q_MovementActor_plough_35
+ccmd ponder mechanical_plough 0 80%
+wait 9
+shot q_MovementActor_plough_80
+ccmd ponder contraption_controls 0 35%
+wait 9
+shot q_MovementActor_contraptionControls_35
+ccmd ponder contraption_controls 0 80%
+wait 9
+shot q_MovementActor_contraptionControls_80
+ccmd ponder mechanical_roller 0 35%
+wait 9
+shot q_Roller_clearAndPave_35
+ccmd ponder mechanical_roller 0 80%
+wait 9
+shot q_Roller_clearAndPave_80
+ccmd ponder mechanical_roller 1 35%
+wait 9
+shot q_Roller_fill_35
+ccmd ponder mechanical_roller 1 80%
+wait 9
+shot q_Roller_fill_80
+ccmd ponder fluid_pipe 0 35%
+wait 9
+shot q_Pipe_flow_35
+ccmd ponder fluid_pipe 0 80%
+wait 9
+shot q_Pipe_flow_80
+ccmd ponder fluid_pipe 1 35%
+wait 9
+shot q_Pipe_interaction_35
+ccmd ponder fluid_pipe 1 80%
+wait 9
+shot q_Pipe_interaction_80
+ccmd ponder fluid_pipe 2 35%
+wait 9
+shot q_Pipe_encasing_35
+ccmd ponder fluid_pipe 2 80%
+wait 9
+shot q_Pipe_encasing_80
+ccmd ponder mechanical_pump 0 35%
+wait 9
+shot q_Pump_flow_35
+ccmd ponder mechanical_pump 0 80%
+wait 9
+shot q_Pump_flow_80
+ccmd ponder mechanical_pump 1 35%
+wait 9
+shot q_Pump_speed_35
+ccmd ponder mechanical_pump 1 80%
+wait 9
+shot q_Pump_speed_80
+ccmd ponder fluid_valve 0 35%
+wait 9
+shot q_Pipe_valve_35
+ccmd ponder fluid_valve 0 80%
+wait 9
+shot q_Pipe_valve_80
+ccmd ponder smart_fluid_pipe 0 35%
+wait 9
+shot q_Pipe_smart_35
+ccmd ponder smart_fluid_pipe 0 80%
+wait 9
+shot q_Pipe_smart_80
+ccmd ponder fluid_tank 0 35%
+wait 9
+shot q_FluidTank_storage_35
+ccmd ponder fluid_tank 0 80%
+wait 9
+shot q_FluidTank_storage_80
+ccmd ponder fluid_tank 1 35%
+wait 9
+shot q_FluidTank_sizes_35
+ccmd ponder fluid_tank 1 80%
+wait 9
+shot q_FluidTank_sizes_80
+ccmd ponder creative_fluid_tank 0 35%
+wait 9
+shot q_FluidTank_creative_35
+ccmd ponder creative_fluid_tank 0 80%
+wait 9
+shot q_FluidTank_creative_80
+ccmd ponder hose_pulley 0 35%
+wait 9
+shot q_HosePulley_intro_35
+ccmd ponder hose_pulley 0 80%
+wait 9
+shot q_HosePulley_intro_80
+ccmd ponder hose_pulley 1 35%
+wait 9
+shot q_HosePulley_level_35
+ccmd ponder hose_pulley 1 80%
+wait 9
+shot q_HosePulley_level_80
+ccmd ponder hose_pulley 2 35%
+wait 9
+shot q_HosePulley_infinite_35
+ccmd ponder hose_pulley 2 80%
+wait 9
+shot q_HosePulley_infinite_80
+ccmd ponder spout 0 35%
+wait 9
+shot q_Spout_filling_35
+ccmd ponder spout 0 80%
+wait 9
+shot q_Spout_filling_80
+ccmd ponder item_drain 0 35%
+wait 9
+shot q_Drain_emptying_35
+ccmd ponder item_drain 0 80%
+wait 9
+shot q_Drain_emptying_80
+ccmd ponder portable_fluid_interface 0 35%
+wait 9
+shot q_FluidMovementActor_transfer_35
+ccmd ponder portable_fluid_interface 0 80%
+wait 9
+shot q_FluidMovementActor_transfer_80
+ccmd ponder pulse_extender 0 35%
+wait 9
+shot q_Redstone_pulseExtender_35
+ccmd ponder pulse_extender 0 80%
+wait 9
+shot q_Redstone_pulseExtender_80
+ccmd ponder pulse_repeater 0 35%
+wait 9
+shot q_Redstone_pulseRepeater_35
+ccmd ponder pulse_repeater 0 80%
+wait 9
+shot q_Redstone_pulseRepeater_80
+ccmd ponder powered_latch 0 35%
+wait 9
+shot q_Redstone_poweredLatch_35
+ccmd ponder powered_latch 0 80%
+wait 9
+shot q_Redstone_poweredLatch_80
+ccmd ponder powered_toggle_latch 0 35%
+wait 9
+shot q_Redstone_poweredToggleLatch_35
+ccmd ponder powered_toggle_latch 0 80%
+wait 9
+shot q_Redstone_poweredToggleLatch_80
+ccmd ponder analog_lever 0 35%
+wait 9
+shot q_Redstone_analogLever_35
+ccmd ponder analog_lever 0 80%
+wait 9
+shot q_Redstone_analogLever_80
+ccmd ponder nixie_tube 0 35%
+wait 9
+shot q_Redstone_nixieTube_35
+ccmd ponder nixie_tube 0 80%
+wait 9
+shot q_Redstone_nixieTube_80
+ccmd ponder redstone_link 0 35%
+wait 9
+shot q_Redstone_redstoneLink_35
+ccmd ponder redstone_link 0 80%
+wait 9
+shot q_Redstone_redstoneLink_80
+ccmd ponder rose_quartz_lamp 0 35%
+wait 9
+shot q_Redstone2_roseQuartzLamp_35
+ccmd ponder rose_quartz_lamp 0 80%
+wait 9
+shot q_Redstone2_roseQuartzLamp_80
+ccmd ponder pulse_timer 0 35%
+wait 9
+shot q_Redstone2_pulseTimer_35
+ccmd ponder pulse_timer 0 80%
+wait 9
+shot q_Redstone2_pulseTimer_80
+ccmd ponder content_observer 0 35%
+wait 9
+shot q_Detector_smartObserver_35
+ccmd ponder content_observer 0 80%
+wait 9
+shot q_Detector_smartObserver_80
+ccmd ponder stockpile_switch 0 35%
+wait 9
+shot q_Detector_thresholdSwitch_35
+ccmd ponder stockpile_switch 0 80%
+wait 9
+shot q_Detector_thresholdSwitch_80
+ccmd ponder chain_conveyor 0 35%
+wait 9
+shot q_FrogAndConveyor_conveyor_35
+ccmd ponder chain_conveyor 0 80%
+wait 9
+shot q_FrogAndConveyor_conveyor_80
+ccmd ponder package_frogport 0 35%
+wait 9
+shot q_FrogAndConveyor_frogPort_35
+ccmd ponder package_frogport 0 80%
+wait 9
+shot q_FrogAndConveyor_frogPort_80
+ccmd ponder white_postbox 0 35%
+wait 9
+shot q_Postbox_postbox_35
+ccmd ponder white_postbox 0 80%
+wait 9
+shot q_Postbox_postbox_80
+ccmd ponder packager 0 35%
+wait 9
+shot q_Packager_packager_35
+ccmd ponder packager 0 80%
+wait 9
+shot q_Packager_packager_80
+ccmd ponder packager 1 35%
+wait 9
+shot q_Packager_packagerAddress_35
+ccmd ponder packager 1 80%
+wait 9
+shot q_Packager_packagerAddress_80
+ccmd ponder stock_link 0 35%
+wait 9
+shot q_StockLink_stockLink_35
+ccmd ponder stock_link 0 80%
+wait 9
+shot q_StockLink_stockLink_80
+ccmd ponder stock_ticker 0 35%
+wait 9
+shot q_StockTicker_stockTicker_35
+ccmd ponder stock_ticker 0 80%
+wait 9
+shot q_StockTicker_stockTicker_80
+ccmd ponder stock_ticker 1 35%
+wait 9
+shot q_StockTicker_stockTickerAddress_35
+ccmd ponder stock_ticker 1 80%
+wait 9
+shot q_StockTicker_stockTickerAddress_80
+ccmd ponder redstone_requester 0 35%
+wait 9
+shot q_RequesterAndShop_requester_35
+ccmd ponder redstone_requester 0 80%
+wait 9
+shot q_RequesterAndShop_requester_80
+ccmd ponder repackager 0 35%
+wait 9
+shot q_Repackager_repackager_35
+ccmd ponder repackager 0 80%
+wait 9
+shot q_Repackager_repackager_80
+ccmd ponder white_table_cloth 0 35%
+wait 9
+shot q_TableCloth_tableCloth_35
+ccmd ponder white_table_cloth 0 80%
+wait 9
+shot q_TableCloth_tableCloth_80
+ccmd ponder factory_gauge 0 35%
+wait 9
+shot q_FactoryGauge_restocker_35
+ccmd ponder factory_gauge 0 80%
+wait 9
+shot q_FactoryGauge_restocker_80
+ccmd ponder factory_gauge 1 35%
+wait 9
+shot q_FactoryGauge_recipe_35
+ccmd ponder factory_gauge 1 80%
+wait 9
+shot q_FactoryGauge_recipe_80
+ccmd ponder factory_gauge 2 35%
+wait 9
+shot q_FactoryGauge_crafting_35
+ccmd ponder factory_gauge 2 80%
+wait 9
+shot q_FactoryGauge_crafting_80
+ccmd ponder factory_gauge 3 35%
+wait 9
+shot q_FactoryGauge_links_35
+ccmd ponder factory_gauge 3 80%
+wait 9
+shot q_FactoryGauge_links_80
+ccmd ponder track 0 35%
+wait 9
+shot q_Track_placement_35
+ccmd ponder track 0 80%
+wait 9
+shot q_Track_placement_80
+ccmd ponder track 1 35%
+wait 9
+shot q_Track_portal_35
+ccmd ponder track 1 80%
+wait 9
+shot q_Track_portal_80
+ccmd ponder track 2 35%
+wait 9
+shot q_Track_chunks_35
+ccmd ponder track 2 80%
+wait 9
+shot q_Track_chunks_80
+ccmd ponder track_station 0 35%
+wait 9
+shot q_TrainStation_assembly_35
+ccmd ponder track_station 0 80%
+wait 9
+shot q_TrainStation_assembly_80
+ccmd ponder track_station 1 35%
+wait 9
+shot q_TrainStation_autoSchedule_35
+ccmd ponder track_station 1 80%
+wait 9
+shot q_TrainStation_autoSchedule_80
+ccmd ponder track_signal 0 35%
+wait 9
+shot q_TrainSignal_placement_35
+ccmd ponder track_signal 0 80%
+wait 9
+shot q_TrainSignal_placement_80
+ccmd ponder track_signal 1 35%
+wait 9
+shot q_TrainSignal_signaling_35
+ccmd ponder track_signal 1 80%
+wait 9
+shot q_TrainSignal_signaling_80
+ccmd ponder track_signal 2 35%
+wait 9
+shot q_TrainSignal_redstone_35
+ccmd ponder track_signal 2 80%
+wait 9
+shot q_TrainSignal_redstone_80
+ccmd ponder schedule 0 35%
+wait 9
+shot q_Train_schedule_35
+ccmd ponder schedule 0 80%
+wait 9
+shot q_Train_schedule_80
+ccmd ponder controls 0 35%
+wait 9
+shot q_Train_controls_35
+ccmd ponder controls 0 80%
+wait 9
+shot q_Train_controls_80
+ccmd ponder track_observer 0 35%
+wait 9
+shot q_TrackObserver_observe_35
+ccmd ponder track_observer 0 80%
+wait 9
+shot q_TrackObserver_observe_80
+ccmd ponder display_link 0 35%
+wait 9
+shot q_Display_link_35
+ccmd ponder display_link 0 80%
+wait 9
+shot q_Display_link_80
+ccmd ponder display_link 1 35%
+wait 9
+shot q_Display_redstone_35
+ccmd ponder display_link 1 80%
+wait 9
+shot q_Display_redstone_80
+ccmd ponder display_board 0 35%
+wait 9
+shot q_Display_board_35
+ccmd ponder display_board 0 80%
+wait 9
+shot q_Display_board_80
+ccmd ponder steam_whistle 0 35%
+wait 9
+shot q_Steam_whistle_35
+ccmd ponder steam_whistle 0 80%
+wait 9
+shot q_Steam_whistle_80
+ccmd ponder steam_engine 0 35%
+wait 9
+shot q_Steam_engine_35
+ccmd ponder steam_engine 0 80%
+wait 9
+shot q_Steam_engine_80
+close
+wait 3
+quit

@@ -1,0 +1,99 @@
+cmd /gamemode creative
+wait 10
+cmd /gamerule doDaylightCycle false
+cmd /gamerule sendCommandFeedback true
+cmd /time set 6000
+cmd /tp @p 5 7 8 180 25
+fly
+wait 30
+cmd /fill -6 3 -8 30 3 10 stone
+cmd /fill -6 4 -8 30 12 10 air
+cmd /clear @p
+echo == by hand: a tap sets the filter of a funnel
+cmd /setblock 0 5 0 chest
+cmd /setblock 0 5 1 create:brass_funnel facing=south,extracting=true
+cmd /replaceitem entity @p slot.weapon.mainhand apple 4
+cmd /tp @p 0.5 4.2 4 180 2
+wait 8
+hold
+wait 2
+hold off
+wait 8
+cmd /testforblock 0 5 1 create:brass_funnel -1 {Filter:{id:"minecraft:apple"}}
+echo == screens
+cmd /replaceitem entity @p slot.weapon.mainhand create:filter 1 0 {Items:[{Slot:0b,id:"minecraft:apple",Count:1b,Damage:0s},{Slot:4b,id:"minecraft:stone",Count:1b,Damage:0s}],RespectNBT:1b}
+cmd /replaceitem entity @p slot.inventory.0 iron_ore 5
+cmd /replaceitem entity @p slot.inventory.1 diamond_sword 1 100 {ench:[{id:16,lvl:5}],display:{Name:"Prick"}}
+cmd /tp @p 5.5 6 4 0 -20
+wait 8
+rclick
+wait 10
+shot f_list
+close
+wait 5
+cmd /replaceitem entity @p slot.weapon.mainhand create:attribute_filter 1 0 {Attributes:[{Kind:"smeltable",Value:"",Inverted:0b},{Kind:"has_enchant",Value:"minecraft:sharpness",Inverted:1b}],Mode:1b}
+wait 5
+rclick
+wait 10
+shot f_attr
+close
+wait 5
+cmd /clear @p
+echo == views
+cmd /setblock 3 4 0 chest
+cmd /setblock 3 4 1 create:brass_funnel facing=south,extracting=false replace {Filter:{id:"minecraft:stone",Count:1b,Damage:0s}}
+cmd /setblock 5 4 0 create:smart_chute default replace {Filter:{id:"minecraft:diamond",Count:1b,Damage:0s},FilterAmount:16}
+cmd /setblock 5 5 0 chest
+cmd /setblock 7 4 0 create:basin default replace {Filter:{id:"create:brass_ingot",Count:1b,Damage:0s}}
+cmd /setblock 9 4 0 create:mechanical_saw facing=up,axis_along_first=false replace {Filter:{id:"minecraft:planks",Count:1b,Damage:0s}}
+cmd /setblock 11 4 -1 create:creative_motor facing=south replace {ScrollValue:-32}
+cmd /setblock 11 4 0 create:belt facing=east,part=start replace {Casing:1b}
+cmd /setblock 12 4 0 create:belt facing=east,part=middle replace {Casing:1b}
+cmd /setblock 13 4 0 create:belt facing=east,part=middle replace {Casing:1b}
+cmd /setblock 14 4 0 create:belt facing=east,part=middle replace {Casing:1b}
+cmd /setblock 15 4 0 create:belt facing=east,part=end replace {Casing:1b}
+cmd /setblock 13 4 1 create:depot
+cmd /setblock 13 4 -1 create:depot
+cmd /setblock 13 5 0 create:brass_tunnel default replace {ScrollValue:4,Filters:{south:{Filter:{id:"minecraft:coal",Count:1b,Damage:0s}},east:{Filter:{id:"minecraft:apple",Count:1b,Damage:0s}}}}
+cmd /setblock 15 5 0 create:brass_belt_funnel facing=west,shape=extended replace {Filter:{id:"minecraft:brick",Count:1b,Damage:0s}}
+cmd /setblock 16 5 0 chest
+cmd /setblock 18 4 0 create:smart_chute
+cmd /setblock 18 5 0 redstone_block
+cmd /setblock 20 4 0 create:depot
+cmd /setblock 20 5 -1 chest
+cmd /setblock 20 5 0 create:brass_belt_funnel facing=south,shape=pushing replace {Filter:{id:"minecraft:wool",Count:1b,Damage:14s},FilterAmount:8,UpTo:0b}
+cmd /gamerule sendCommandFeedback false
+wait 10
+clean on
+cmd /tp @p 3.5 4.3 2.6 180 18
+wait 14
+shot f_funnel
+cmd /tp @p 6.5 5 3 180 22
+wait 12
+shot f_chute_basin
+cmd /tp @p 9.5 5.4 1.8 180 40
+wait 12
+shot f_saw
+cmd /tp @p 14 5.6 3 180 25
+wait 12
+shot f_tunnel
+cmd /tp @p 19.5 4.8 2.6 180 18
+wait 12
+shot f_side
+clean off
+cmd /tp @p 20.5 4.2 2.2 180 12
+wait 25
+shot f_hover
+hold
+wait 14
+shot f_slider
+hold off
+wait 5
+cmd /tp @p 13.5 6 1.2 180 75
+wait 25
+hold
+wait 14
+shot f_mode
+hold off
+wait 5
+quit

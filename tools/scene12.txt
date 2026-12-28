@@ -1,0 +1,109 @@
+cmd /gamemode creative
+wait 10
+cmd /gamerule doDaylightCycle false
+cmd /gamerule sendCommandFeedback false
+cmd /time set 6000
+cmd /tp @p 5 7 8 180 25
+fly
+wait 30
+cmd /fill -6 3 -12 34 3 12 stone
+cmd /fill -6 4 -12 34 14 12 air
+cmd /clear @p
+echo == pipes
+cmd /setblock 0 4 0 create:fluid_tank default replace {Uninitialized:1b,Window:1b,TankContent:{FluidName:"water",Amount:6000}}
+cmd /setblock 1 4 0 create:glass_fluid_pipe axis=x
+cmd /setblock 2 4 0 create:mechanical_pump facing=east
+cmd /setblock 2 4 1 create:cogwheel axis=x
+cmd /setblock 1 4 1 create:creative_motor facing=east replace {ScrollValue:16}
+cmd /setblock 3 4 0 create:fluid_pipe
+cmd /setblock 4 4 0 create:fluid_pipe
+cmd /setblock 4 4 1 create:fluid_pipe
+cmd /setblock 4 5 0 create:fluid_pipe
+cmd /setblock 4 6 0 create:fluid_pipe
+cmd /setblock 5 4 0 create:fluid_pipe
+cmd /setblock 6 4 0 create:smart_fluid_pipe face=floor,facing=east replace {Filter:{id:"minecraft:water_bucket",Count:1b,Damage:0s}}
+cmd /setblock 7 4 0 create:fluid_valve facing=up,axis_along_first=false
+cmd /setblock 7 4 -1 create:creative_motor facing=south replace {ScrollValue:64}
+cmd /setblock 8 4 0 create:encased_fluid_pipe default replace {Sides:48b}
+cmd /setblock 9 4 0 create:glass_fluid_pipe axis=x
+cmd /setblock 10 4 0 create:fluid_tank default replace {Uninitialized:1b,Window:1b}
+cmd /tp @p 3 6 3.5 180 40
+wait 60
+shot f_pipes
+cmd /tp @p 7.5 6 3 180 42
+wait 30
+shot f_pipes2
+echo == tanks
+cmd /fill 14 4 -4 16 7 -2 create:fluid_tank default replace {Uninitialized:1b,Window:1b,TankContent:{FluidName:"water",Amount:4000}}
+cmd /fill 18 4 -3 19 6 -2 create:fluid_tank default replace {Uninitialized:1b,Window:1b,TankContent:{FluidName:"lava",Amount:5000}}
+cmd /fill 21 4 -3 21 6 -3 create:fluid_tank default replace {Uninitialized:1b,Window:1b,TankContent:{FluidName:"chocolate",Amount:5000}}
+cmd /setblock 23 4 -3 create:fluid_tank default replace {Uninitialized:1b,Window:1b,TankContent:{FluidName:"honey",Amount:5000}}
+cmd /fill 25 4 -4 27 5 -2 create:creative_fluid_tank default replace {Uninitialized:1b,Window:1b,TankContent:{FluidName:"milk",Amount:8000}}
+cmd /tp @p 20.5 7 5 180 20
+wait 50
+shot f_tanks
+use 15 5 -2
+cmd /tp @p 15.5 9.5 0.5 180 60
+wait 20
+shot f_tanktop
+echo == casings
+cmd /fill 0 4 -8 3 6 -8 create:copper_casing
+cmd /setblock 2 5 -8 air
+cmd /fill 5 4 -8 7 6 -8 create:andesite_casing
+cmd /fill 9 4 -9 11 6 -8 create:brass_casing
+cmd /tp @p 5.5 6.5 -3 180 15
+wait 30
+shot f_casings
+echo == spout, drain
+cmd /setblock 0 4 6 create:depot default replace {HeldItem:{Item:{id:"minecraft:dirt",Count:16b,Damage:0s},Pos:0.5f,InDirection:0}}
+cmd /setblock 0 6 6 create:spout default replace {ProcessingTicks:-1,Tank:{FluidName:"water",Amount:1000}}
+cmd /setblock 2 4 6 create:depot
+cmd /setblock 2 6 6 create:spout default replace {ProcessingTicks:-1,Tank:{FluidName:"chocolate",Amount:700}}
+cmd /setblock 4 4 6 create:item_drain default replace {Tank:{FluidName:"lava",Amount:900}}
+cmd /setblock 6 4 6 create:item_drain default replace {HeldItem:{Item:{id:"minecraft:water_bucket",Count:1b,Damage:0s},Pos:0.0f,InDirection:5},Tank:{FluidName:"water",Amount:1400}}
+cmd /tp @p 3 6.5 9 180 30
+wait 12
+shot f_spout
+wait 6
+shot f_spout2
+echo == hose
+cmd /fill 12 3 5 14 3 7 water
+cmd /setblock 13 7 6 create:hose_pulley facing=south
+cmd /setblock 12 7 6 create:creative_motor facing=east replace {ScrollValue:32}
+cmd /setblock 17 6 6 create:hose_pulley facing=south
+cmd /tp @p 15 7 11 180 20
+wait 30
+shot f_hose
+wait 40
+shot f_hose2
+echo == fluids in the world, items
+cmd /setblock 21 4 6 create:honey
+cmd /setblock 26 4 6 create:chocolate
+cmd /setblock 23 5 9 create:fluid_pipe
+cmd /tp @p 23.5 8 11 180 35
+wait 60
+shot f_blocks
+cmd /tp @p 4.5 6 3.5 180 40
+cmd /replaceitem entity @p slot.hotbar.0 create:fluid_pipe
+cmd /replaceitem entity @p slot.hotbar.1 create:mechanical_pump
+cmd /replaceitem entity @p slot.hotbar.2 create:smart_fluid_pipe
+cmd /replaceitem entity @p slot.hotbar.3 create:fluid_valve
+cmd /replaceitem entity @p slot.hotbar.4 create:fluid_tank
+cmd /replaceitem entity @p slot.hotbar.5 create:spout
+cmd /replaceitem entity @p slot.hotbar.6 create:item_drain
+cmd /replaceitem entity @p slot.hotbar.7 create:hose_pulley
+cmd /replaceitem entity @p slot.hotbar.8 create:creative_fluid_tank
+cmd /replaceitem entity @p slot.weapon.offhand create:copper_casing
+wait 20
+shot f_items
+cmd /gamerule sendCommandFeedback true
+cmd /recipe give @p create:crafting/kinetics/fluid_pipe
+cmd /recipe give @p create:crafting/kinetics/mechanical_pump
+cmd /recipe give @p create:crafting/kinetics/smart_fluid_pipe
+cmd /recipe give @p create:crafting/kinetics/fluid_valve
+cmd /recipe give @p create:crafting/kinetics/fluid_tank
+cmd /recipe give @p create:crafting/kinetics/spout
+cmd /recipe give @p create:crafting/kinetics/item_drain
+cmd /recipe give @p create:crafting/kinetics/hose_pulley
+wait 20
+quit

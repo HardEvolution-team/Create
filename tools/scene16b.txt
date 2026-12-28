@@ -1,0 +1,138 @@
+cmd /gamemode creative
+wait 10
+cmd /gamerule doDaylightCycle false
+cmd /gamerule sendCommandFeedback false
+cmd /time set 6000
+cmd /tp @p 5 8 8 180 25
+fly
+wait 30
+cmd /fill -14 3 -20 50 3 14 stone
+cmd /fill -14 4 -20 50 16 14 air
+cmd /clear @p
+echo == moving
+cmd /setblock 0 5 0 create:mechanical_bearing facing=up
+cmd /setblock 0 6 0 slime
+cmd /setblock 1 6 0 slime
+cmd /setblock 2 6 0 create:brass_casing
+cmd /setblock 2 7 0 torch
+cmd /setblock 2 5 0 create:mechanical_drill facing=down
+cmd /setblock 0 4 0 create:creative_motor facing=up replace {ScrollValue:4}
+cmd /setblock 6 4 -1 create:piston_extension_pole facing=south
+cmd /setblock 6 4 -2 create:piston_extension_pole facing=south
+cmd /setblock 6 4 -3 create:piston_extension_pole facing=south
+cmd /setblock 6 4 0 create:mechanical_piston facing=south,axis_along_first=true
+cmd /setblock 6 4 1 create:mechanical_harvester facing=south
+cmd /setblock 5 4 0 create:creative_motor facing=east replace {ScrollValue:4}
+cmd /setblock 11 13 0 create:rope_pulley axis=x
+cmd /setblock 11 12 0 slime
+cmd /setblock 12 12 0 chest
+cmd /setblock 10 12 0 glass
+cmd /setblock 10 13 0 create:creative_motor facing=east replace {ScrollValue:16}
+cmd /setblock 16 13 0 create:elevator_pulley facing=north
+cmd /setblock 16 4 0 slime
+cmd /setblock 17 4 0 slime
+cmd /setblock 17 5 0 create:contraption_controls facing=south
+cmd /setblock 16 4 -1 create:redstone_contact facing=north
+cmd /setblock 16 4 -2 create:redstone_contact facing=south
+cmd /setblock 16 9 -2 create:redstone_contact facing=south
+cmd /setblock 15 13 0 create:creative_motor facing=east replace {ScrollValue:64}
+clean
+cmd /gamemode survival
+cmd /clear @p
+cmd /tp @p 16.5 14 0.5 180 60
+wait 20
+cmd /gamemode creative
+cmd /tp @p 16.5 12.2 2.8 180 -10
+wait 5
+use 16 13 0
+wait 20
+cmd /tp @p 8 10 11 180 22
+wait 15
+shot f_moving
+cmd /tp @p 17.5 4.2 3 180 5
+wait 10
+shot f_controls
+touch
+wait 60
+cmd /tp @p 14 8 8 200 5
+wait 5
+shot f_lift
+cmd /testforblock 16 9 -2 create:elevator_contact facing=south,calling=true,powering=true
+echo == cart and ejector
+cmd /fill 20 4 0 34 4 0 rail 1
+cmd /setblock 23 3 0 redstone_block
+cmd /setblock 23 4 0 create:cart_assembler shape=east_west,powered=true,backwards=false replace {Rail:"regular"}
+cmd /setblock 23 5 0 create:brass_casing
+cmd /setblock 24 5 0 create:mechanical_harvester facing=east
+cmd /setblock 23 5 1 slime
+cmd /setblock 23 5 2 create:red_seat
+cmd /summon minecart 21.5 4.1 0.5 {Motion:[0.3,0.0,0.0]}
+cmd /setblock 28 4 -6 create:weighted_ejector facing=west replace {HorizontalDistance:6,VerticalDistance:2,State:2,Lid:1f}
+cmd /setblock 28 4 -7 create:creative_motor facing=south replace {ScrollValue:256}
+cmd /setblock 22 6 -6 create:depot
+cmd /tp @p 27 8 6 180 25
+wait 18
+shot g_cart
+wait 14
+shot g_cart2
+cmd /blockdata 28 4 -6 {State:0,Lid:0f,ScrollValue:0,HeldItem:{Item:{id:"minecraft:apple",Count:3b,Damage:0s},Pos:0.5f}}
+wait 7
+shot g_eject
+wait 30
+shot g_depot
+echo == bell, items
+cmd /setblock 40 4 0 create:haunted_bell attachment=floor,facing=south
+cmd /setblock 40 4 4 create:cuckoo_clock facing=south
+cmd /setblock 40 4 3 create:creative_motor facing=south replace {ScrollValue:16}
+cmd /time set 6010
+cmd /tp @p 40.5 5.5 6.5 180 20
+wait 34
+shot h_clock
+cmd /time set 14000
+cmd /setblock 41 4 0 redstone_block
+wait 14
+shot h_bell
+cmd /replaceitem entity @p slot.hotbar.0 create:mechanical_piston 1
+cmd /replaceitem entity @p slot.hotbar.1 create:rope_pulley 1
+cmd /replaceitem entity @p slot.hotbar.2 create:elevator_pulley 1
+cmd /replaceitem entity @p slot.hotbar.3 create:gantry_carriage 1
+cmd /replaceitem entity @p slot.hotbar.4 create:cart_assembler 1
+cmd /replaceitem entity @p slot.hotbar.5 create:weighted_ejector 1
+cmd /replaceitem entity @p slot.hotbar.6 create:cuckoo_clock 1
+cmd /replaceitem entity @p slot.hotbar.7 create:haunted_bell 1
+cmd /replaceitem entity @p slot.hotbar.8 create:metal_girder 1
+cmd /replaceitem entity @p slot.inventory.0 create:mechanical_piston 1
+cmd /replaceitem entity @p slot.inventory.1 create:sticky_mechanical_piston 1
+cmd /replaceitem entity @p slot.inventory.2 create:rope_pulley 1
+cmd /replaceitem entity @p slot.inventory.3 create:gantry_shaft 1
+cmd /replaceitem entity @p slot.inventory.4 create:gantry_carriage 1
+cmd /replaceitem entity @p slot.inventory.5 create:piston_extension_pole 1
+cmd /replaceitem entity @p slot.inventory.6 create:portable_storage_interface 1
+cmd /replaceitem entity @p slot.inventory.7 create:portable_fluid_interface 1
+cmd /replaceitem entity @p slot.inventory.8 create:contraption_controls 1
+cmd /replaceitem entity @p slot.inventory.9 create:controller_rail 1
+cmd /replaceitem entity @p slot.inventory.10 create:cart_assembler 1
+cmd /replaceitem entity @p slot.inventory.11 create:super_glue 1
+cmd /replaceitem entity @p slot.inventory.12 create:mechanical_bearing 1
+cmd /replaceitem entity @p slot.inventory.13 create:windmill_bearing 1
+cmd /replaceitem entity @p slot.inventory.14 create:clockwork_bearing 1
+cmd /replaceitem entity @p slot.inventory.15 create:linear_chassis 1
+cmd /replaceitem entity @p slot.inventory.16 create:radial_chassis 1
+cmd /replaceitem entity @p slot.inventory.17 create:sticker 1
+cmd /replaceitem entity @p slot.inventory.18 create:sail_frame 1
+cmd /replaceitem entity @p slot.inventory.19 create:white_sail 1
+cmd /replaceitem entity @p slot.inventory.20 create:mechanical_harvester 1
+cmd /replaceitem entity @p slot.inventory.21 create:mechanical_plough 1
+cmd /replaceitem entity @p slot.inventory.22 create:metal_girder 1
+cmd /replaceitem entity @p slot.inventory.23 create:placard 1
+cmd /replaceitem entity @p slot.inventory.24 create:nozzle 1
+cmd /replaceitem entity @p slot.inventory.25 create:cardboard_block 1
+cmd /replaceitem entity @p slot.inventory.26 create:bound_cardboard_block 1
+cmd /gamemode survival
+wait 5
+inv
+wait 10
+shot h_items
+close
+cmd /gamemode creative
+quit

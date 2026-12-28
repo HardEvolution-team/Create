@@ -1,0 +1,42 @@
+gui off
+cmd /gamemode creative
+cmd /gamerule doDaylightCycle false
+cmd /time set 6000
+cmd /tp @p 3 12 5 180 40
+wait 60
+cmd /fill -6 3 -8 22 3 10 stone
+cmd /fill -6 4 -8 22 9 10 air
+cmd /setblock 0 5 0 create:creative_motor facing=east
+cmd /setblock 1 5 0 create:shaft axis=x
+cmd /setblock 2 5 0 create:gearbox axis=y
+cmd /setblock 2 5 1 create:shaft axis=z
+cmd /setblock 3 5 0 create:clutch axis=x
+cmd /setblock 4 5 0 create:shaft axis=x
+cmd /setblock 5 5 0 create:gearshift axis=x
+cmd /setblock 5 4 0 redstone_block
+cmd /setblock 6 5 0 create:andesite_encased_shaft axis=x
+cmd /setblock 7 5 0 create:brass_encased_shaft axis=x
+cmd /setblock 8 5 0 create:large_cogwheel axis=x
+cmd /setblock 8 6 1 create:cogwheel axis=x
+cmd /setblock 9 4 0 create:large_cogwheel axis=y
+cmd /setblock 11 4 0 create:andesite_casing
+cmd /setblock 11 5 0 create:hand_crank facing=up
+cmd /setblock 12 4 0 create:brass_casing
+fly
+cmd /tp @p 3.5 6 5 180 20
+wait 60
+shot k_a1
+wait 7
+shot k_a2
+cmd /tp @p 9 6 5 180 20
+wait 40
+shot k_b1
+wait 7
+shot k_b2
+cmd /tp @p 14 6 3 120 20
+wait 30
+shot k_c
+gui on
+pages ^create:
+wait 20
+quit

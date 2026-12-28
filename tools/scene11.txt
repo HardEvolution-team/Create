@@ -1,0 +1,160 @@
+cmd /gamemode creative
+wait 10
+cmd /gamerule doDaylightCycle false
+cmd /gamerule sendCommandFeedback true
+cmd /time set 6000
+cmd /tp @p 5 7 8 180 25
+fly
+wait 30
+cmd /fill -6 3 -8 30 3 10 stone
+cmd /fill -6 4 -8 30 12 10 air
+cmd /clear @p
+echo == diodes
+cmd /setblock 0 4 0 create:pulse_repeater facing=south,inverted=false,powering=false replace {ScrollValue:40}
+cmd /setblock 2 4 0 create:pulse_extender facing=south,inverted=false,powering=false replace {ScrollValue:1200}
+cmd /setblock 4 4 0 create:pulse_timer facing=south,inverted=false,powering=false replace {ScrollValue:20}
+cmd /setblock 6 4 0 create:powered_latch facing=south,powered=false,powering=false replace
+cmd /setblock 8 4 0 create:powered_toggle_latch facing=south,powered=false,powering=true replace
+cmd /setblock 2 4 1 redstone_block default replace
+cmd /gamerule sendCommandFeedback false
+cmd /tp @p 4.5 6 3.5 180 40
+wait 60
+shot r_diodes
+cmd /tp @p 0.5 4.2 2.5 180 40
+wait 25
+shot r_field
+hold
+wait 14
+shot r_slider
+hold off
+release 330 122 1
+wait 8
+cmd /gamerule sendCommandFeedback true
+echo == slider: must have changed, so NOT the value 40
+cmd /testforblock 0 4 0 create:pulse_repeater -1 {ScrollValue:40}
+echo == lever, bell, contact, lamp, link
+cmd /gamerule sendCommandFeedback false
+cmd /setblock 0 4 -3 create:analog_lever face=floor,facing=north replace {State:0,ChangeTimer:3}
+cmd /setblock 2 4 -3 create:analog_lever face=floor,facing=north replace {State:7,ChangeTimer:3}
+cmd /setblock 4 4 -3 create:analog_lever face=floor,facing=north replace {State:15,ChangeTimer:3}
+cmd /setblock 6 5 -4 stone default replace
+cmd /setblock 6 5 -3 create:analog_lever face=wall,facing=south replace {State:8}
+cmd /setblock 8 4 -3 create:desk_bell facing=up replace
+cmd /setblock 10 4 -3 create:redstone_contact facing=up replace
+cmd /setblock 10 5 -3 create:redstone_contact facing=down replace
+cmd /setblock 12 4 -3 create:rose_quartz_lamp default replace
+cmd /setblock 13 4 -3 create:rose_quartz_lamp default replace
+cmd /setblock 13 4 -4 redstone_block default replace
+cmd /tp @p 6.5 6.5 0 180 40
+wait 60
+shot r_parts
+use 8 4 -3
+wait 4
+shot r_bell
+echo == links
+cmd /clear @p
+cmd /setblock 18 4 -3 create:redstone_link facing=up,receiver=false replace {FrequencyFirst:{id:"minecraft:apple",Count:1b,Damage:0s},FrequencyLast:{id:"minecraft:gold_block",Count:1b,Damage:0s}}
+cmd /setblock 20 4 -3 create:redstone_link facing=up,receiver=true replace {FrequencyFirst:{id:"minecraft:apple",Count:1b,Damage:0s},FrequencyLast:{id:"minecraft:gold_block",Count:1b,Damage:0s}}
+cmd /setblock 20 4 -4 stone default replace
+cmd /setblock 18 4 -4 stone default replace
+cmd /setblock 18 5 -4 stone default replace
+cmd /setblock 20 5 -4 stone default replace
+cmd /setblock 18 5 -3 create:redstone_link facing=south,receiver=false replace {FrequencyFirst:{id:"minecraft:apple",Count:1b,Damage:0s},FrequencyLast:{id:"minecraft:gold_block",Count:1b,Damage:0s}}
+cmd /setblock 20 5 -3 create:redstone_link facing=south,receiver=true replace {FrequencyFirst:{id:"minecraft:apple",Count:1b,Damage:0s},FrequencyLast:{id:"minecraft:gold_block",Count:1b,Damage:0s}}
+cmd /setblock 17 4 -3 redstone_block default replace
+cmd /tp @p 19.5 5.3 -1 180 30
+wait 40
+shot r_links
+cmd /replaceitem entity @p slot.weapon.mainhand diamond 4
+cmd /tp @p 20.5 4.2 -1 180 7
+wait 25
+shot r_linkhover
+hold
+wait 2
+hold off
+wait 12
+shot r_linktap
+cmd /gamerule sendCommandFeedback true
+cmd /testforblock 20 5 -3 create:redstone_link -1 {FrequencyFirst:{id:"minecraft:diamond"}}
+cmd /testforblock 20 5 -3 create:redstone_link -1 {FrequencyLast:{id:"minecraft:diamond"}}
+cmd /gamerule sendCommandFeedback false
+echo == nixies
+cmd /setblock 0 4 5 create:white_nixie_tube double_face=floor,facing=east replace {CustomText:"WH"}
+cmd /setblock 1 4 5 create:magenta_nixie_tube double_face=floor,facing=east replace {CustomText:"MA"}
+cmd /setblock 2 4 5 create:light_blue_nixie_tube double_face=floor,facing=east replace {CustomText:"LI"}
+cmd /setblock 3 4 5 create:yellow_nixie_tube double_face=floor,facing=east replace {CustomText:"YE"}
+cmd /setblock 4 4 5 create:lime_nixie_tube double_face=floor,facing=east replace {CustomText:"LI"}
+cmd /setblock 5 4 5 create:pink_nixie_tube double_face=floor,facing=east replace {CustomText:"PI"}
+cmd /setblock 6 4 5 create:gray_nixie_tube double_face=floor,facing=east replace {CustomText:"GR"}
+cmd /setblock 7 4 5 create:light_gray_nixie_tube double_face=floor,facing=east replace {CustomText:"LI"}
+cmd /setblock 8 4 5 create:cyan_nixie_tube double_face=floor,facing=east replace {CustomText:"CY"}
+cmd /setblock 9 4 5 create:purple_nixie_tube double_face=floor,facing=east replace {CustomText:"PU"}
+cmd /setblock 10 4 5 create:blue_nixie_tube double_face=floor,facing=east replace {CustomText:"BL"}
+cmd /setblock 11 4 5 create:brown_nixie_tube double_face=floor,facing=east replace {CustomText:"BR"}
+cmd /setblock 12 4 5 create:green_nixie_tube double_face=floor,facing=east replace {CustomText:"GR"}
+cmd /setblock 13 4 5 create:red_nixie_tube double_face=floor,facing=east replace {CustomText:"RE"}
+cmd /setblock 14 4 5 create:black_nixie_tube double_face=floor,facing=east replace {CustomText:"BL"}
+cmd /setblock 3 4 7 create:nixie_tube double_face=floor,facing=east replace
+cmd /setblock 4 4 7 create:nixie_tube double_face=floor,facing=east replace
+cmd /setblock 5 4 7 create:nixie_tube double_face=floor,facing=east replace
+cmd /setblock 6 4 7 create:nixie_tube double_face=floor,facing=east replace
+cmd /setblock 9 4 7 create:nixie_tube double_face=ceiling,facing=east replace {RedstoneStrength:13}
+cmd /setblock 11 4 7 create:nixie_tube double_face=wall,facing=south replace {CustomText:"WALL",CustomTextIndex:1}
+cmd /setblock 11 5 7 create:nixie_tube double_face=wall,facing=south replace {CustomText:"WALL",CustomTextIndex:0}
+cmd /setblock 13 4 7 create:nixie_tube double_face=wall_reversed,facing=south replace {CustomText:"WALL",CustomTextIndex:0}
+cmd /setblock 13 5 7 create:nixie_tube double_face=wall_reversed,facing=south replace {CustomText:"WALL",CustomTextIndex:1}
+cmd /replaceitem entity @p slot.weapon.mainhand name_tag 1 0 {display:{Name:"Archaic!"}}
+cmd /tp @p 8 6 11 180 25
+wait 10
+use 4 4 7
+wait 25
+shot r_nixie
+cmd /replaceitem entity @p slot.weapon.mainhand dye 1 10
+wait 4
+use 4 4 7
+wait 15
+cmd /tp @p 7.5 5.5 9.6 180 22
+wait 15
+shot r_nixie2
+cmd /tp @p 4.5 5 5.6 0 20
+wait 15
+shot r_nixieback
+echo == observer and threshold
+cmd /clear @p
+cmd /setblock 22 4 5 chest 2 replace {Items:[{Slot:0b,id:"coal",Count:64b},{Slot:1b,id:"coal",Count:64b},{Slot:2b,id:"coal",Count:64b},{Slot:3b,id:"coal",Count:64b},{Slot:4b,id:"coal",Count:64b},{Slot:5b,id:"coal",Count:64b}]}
+cmd /setblock 23 4 5 create:stockpile_switch target=wall,facing=west replace {Filter:{id:"minecraft:coal",Count:1b,Damage:0s},OnAboveAmount:128,OffBelowAmount:64}
+cmd /setblock 21 4 5 create:content_observer target=wall,facing=east replace {Filter:{id:"minecraft:coal",Count:1b,Damage:0s}}
+cmd /setblock 20 4 5 create:nixie_tube double_face=floor,facing=east replace
+cmd /setblock 24 4 5 create:nixie_tube double_face=floor,facing=east replace
+cmd /tp @p 22.5 6 8 180 30
+wait 40
+shot r_switch
+use 23 4 5
+wait 15
+shot r_screen
+click 220 100
+wait 3
+click 160 100
+wait 10
+shot r_screen2
+wait 20
+cmd /gamerule sendCommandFeedback true
+cmd /testforblock 23 4 5 create:stockpile_switch -1 {InStacks:1b,OnAboveAmount:192}
+esc
+wait 5
+echo == recipes
+cmd /recipe give @p create:crafting/kinetics/analog_lever
+cmd /recipe give @p create:crafting/kinetics/rose_quartz_lamp
+cmd /recipe give @p create:crafting/kinetics/nixie_tube
+cmd /recipe give @p create:crafting/logistics/content_observer
+cmd /recipe give @p create:crafting/logistics/pulse_timer
+cmd /recipe give @p create:crafting/logistics/pulse_repeater
+cmd /recipe give @p create:crafting/logistics/redstone_contact
+cmd /recipe give @p create:crafting/logistics/stockpile_switch
+cmd /recipe give @p create:crafting/logistics/powered_toggle_latch
+cmd /recipe give @p create:crafting/logistics/redstone_link
+cmd /recipe give @p create:crafting/logistics/pulse_extender
+cmd /recipe give @p create:crafting/logistics/desk_bell
+cmd /recipe give @p create:crafting/logistics/powered_latch
+wait 20
+quit

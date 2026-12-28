@@ -1,0 +1,20 @@
+gui off
+cap 260
+cmd /gamemode creative
+cmd /gamerule doDaylightCycle false
+cmd /gamerule doMobSpawning false
+cmd /gamerule sendCommandFeedback false
+cmd /time set 6000
+fly
+cmd /tp @p 6 9 6 180 35
+set com.electrifiedded.archaiclib.modern.kinetics.client.RotorBatch on false
+wait 100
+cmd /fill 0 4 0 71 75 0 create:cogwheel axis=z
+cmd /setblock 0 4 -1 create:creative_motor facing=south
+cmd /tp @p 36.5 38 46 180 0
+wait 160
+fps first_old
+wait 40
+fps first_old2
+stat x
+quit

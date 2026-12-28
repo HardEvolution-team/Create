@@ -1,0 +1,113 @@
+cmd /gamemode creative
+wait 10
+cmd /gamerule doDaylightCycle false
+cmd /gamerule sendCommandFeedback true
+cmd /time set 6000
+cmd /tp @p 5 7 8 180 25
+fly
+wait 30
+cmd /fill -6 3 -8 30 3 10 stone
+cmd /fill -6 4 -8 30 12 10 air
+cmd /clear @p
+echo == by hand: a tap sets the filter of a funnel
+cmd /setblock 0 5 0 chest
+cmd /setblock 0 5 1 create:brass_funnel facing=south,extracting=true
+cmd /replaceitem entity @p slot.weapon.mainhand apple 4
+cmd /tp @p 0.5 4.2 4 180 2
+wait 25
+shot f_tap
+hold
+wait 2
+hold off
+wait 12
+shot f_tapped
+cmd /testforblock 0 5 1 create:brass_funnel -1 {Filter:{id:"minecraft:apple"}}
+echo == clicks in the screens
+cmd /replaceitem entity @p slot.weapon.mainhand create:filter 1
+cmd /replaceitem entity @p slot.inventory.0 iron_ore 5
+cmd /replaceitem entity @p slot.inventory.1 diamond_sword 1 100 {ench:[{id:16,lvl:5}],display:{Name:"Prick"}}
+cmd /tp @p 5.5 6 4 0 -20
+wait 8
+rclick
+wait 10
+click 152 143
+wait 4
+click 173 47
+wait 4
+click 152 143
+wait 4
+click 133 98
+wait 4
+shot g_list
+click 299 98
+wait 8
+cmd /testfor @p {Inventory:[{id:"create:filter",tag:{Blacklist:1b,Items:[{Slot:2b,id:"minecraft:iron_ore"}]}}]}
+cmd /testfor @p {Inventory:[{id:"minecraft:iron_ore",Count:5b}]}
+cmd /replaceitem entity @p slot.weapon.mainhand create:attribute_filter 1
+wait 5
+rclick
+wait 10
+click 170 136
+wait 4
+click 117 56
+wait 4
+click 170 136
+wait 4
+click 150 56
+wait 4
+click 302 56
+wait 4
+shot g_attr
+click 310 90
+wait 8
+cmd /testfor @p {Inventory:[{id:"create:attribute_filter",tag:{Attributes:[{Inverted:1b}]}}]}
+echo == amount and mode
+cmd /setblock 20 4 0 create:depot
+cmd /setblock 20 5 -1 chest
+cmd /setblock 20 5 0 create:brass_belt_funnel facing=south,shape=pushing replace {Filter:{id:"minecraft:wool",Count:1b,Damage:14s},FilterAmount:8,UpTo:0b}
+cmd /clear @p
+cmd /tp @p 20.5 4.2 2.6 180 2
+wait 25
+hold
+wait 14
+shot f_slider
+hold off
+release 260 108 1
+wait 5
+cmd /setblock 11 4 -1 create:creative_motor facing=south replace {ScrollValue:-32}
+cmd /setblock 11 4 0 create:shaft axis=z
+cmd /setblock 15 4 0 create:shaft axis=z
+cmd /tp @p 13.5 5 3 180 40
+wait 5
+cmd /replaceitem entity @p slot.weapon.mainhand create:belt_connector 4
+wait 5
+use 11 4 0 south
+wait 5
+use 15 4 0 south
+wait 10
+cmd /setblock 13 4 1 create:depot
+cmd /setblock 13 4 -1 create:depot
+cmd /replaceitem entity @p slot.weapon.mainhand create:brass_tunnel 4
+wait 3
+use 13 4 0 up
+wait 12
+cmd /blockdata 13 5 0 {ScrollValue:4,Filters:{south:{Filter:{id:"minecraft:coal",Count:1b,Damage:0s}},east:{Filter:{id:"minecraft:apple",Count:1b,Damage:0s}}}}
+cmd /setblock 15 5 0 create:brass_belt_funnel facing=west,shape=extended replace {Filter:{id:"minecraft:brick",Count:1b,Damage:0s}}
+cmd /setblock 16 5 0 chest
+cmd /clear @p
+cmd /tp @p 14 5.6 3 180 25
+wait 14
+shot f_tunnel
+cmd /tp @p 13.5 5.6 1.2 180 61
+wait 25
+shot f_modehover
+hold
+wait 14
+shot f_mode
+hold off
+release 5000 5000 1
+wait 5
+cmd /testforblock 13 5 0 create:brass_tunnel -1 {ScrollValue:6}
+cmd /testforblock 20 5 0 create:brass_belt_funnel -1 {UpTo:1b}
+wait 5
+quit

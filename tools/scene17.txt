@@ -1,0 +1,79 @@
+cmd /gamemode creative
+wait 10
+cmd /gamerule doDaylightCycle false
+cmd /gamerule sendCommandFeedback false
+cmd /time set 6000
+cmd /tp @p 5 8 8 180 25
+fly
+wait 30
+cmd /fill -14 3 -20 50 3 14 stone
+cmd /fill -14 4 -20 50 16 14 air
+cmd /clear @p
+cmd /setblock 0 4 0 create:copycat_panel facing=up replace {Material:{Name:"minecraft:planks",Properties:{variant:"birch"}}}
+cmd /setblock 1 4 0 create:copycat_panel facing=south replace {Material:{Name:"minecraft:brick_block"}}
+cmd /setblock 2 4 0 create:copycat_step facing=north,top=false replace {Material:{Name:"minecraft:grass"}}
+cmd /setblock 3 4 0 create:copycat_step facing=east,top=true replace {Material:{Name:"minecraft:log",Properties:{axis:"x"}}}
+cmd /setblock 4 4 0 create:copycat_panel facing=north
+cmd /setblock 5 4 0 create:copycat_step facing=south,top=false
+cmd /setblock 7 4 0 create:copper_backtank facing=south
+cmd /setblock 7 5 0 create:creative_motor facing=down replace {ScrollValue:64}
+cmd /summon armor_stand 9.5 4 0.5 {ShowArms:1b}
+cmd /summon armor_stand 11.5 4 0.5 {ShowArms:1b}
+cmd /replaceitem entity @e[type=armor_stand,x=9,y=4,z=0,r=1] slot.armor.feet create:copper_diving_boots 1
+cmd /replaceitem entity @e[type=armor_stand,x=9,y=4,z=0,r=1] slot.armor.chest create:copper_backtank 1
+cmd /replaceitem entity @e[type=armor_stand,x=9,y=4,z=0,r=1] slot.armor.head create:copper_diving_helmet 1
+cmd /replaceitem entity @e[type=armor_stand,x=9,y=4,z=0,r=1] slot.weapon.mainhand create:cardboard_sword 1
+cmd /replaceitem entity @e[type=armor_stand,x=11,y=4,z=0,r=1] slot.armor.feet create:cardboard_boots 1
+cmd /replaceitem entity @e[type=armor_stand,x=11,y=4,z=0,r=1] slot.armor.legs create:cardboard_leggings 1
+cmd /replaceitem entity @e[type=armor_stand,x=11,y=4,z=0,r=1] slot.armor.chest create:cardboard_chestplate 1
+cmd /replaceitem entity @e[type=armor_stand,x=11,y=4,z=0,r=1] slot.armor.head create:cardboard_helmet 1
+cmd /replaceitem entity @e[type=armor_stand,x=11,y=4,z=0,r=1] slot.weapon.mainhand create:extendo_grip 1
+clean
+cmd /tp @p 3 6.5 4 180 35
+wait 30
+shot i_copy
+cmd /tp @p 10.5 5 4 180 12
+wait 10
+shot i_worn
+clean hud
+cmd /replaceitem entity @p slot.armor.chest create:copper_backtank 1 0 {Air:700}
+cmd /replaceitem entity @p slot.weapon.mainhand create:extendo_grip 1
+wait 25
+shot i_grip
+cmd /replaceitem entity @p slot.weapon.mainhand create:potato_cannon 1
+cmd /replaceitem entity @p slot.hotbar.4 create:sand_paper 1
+cmd /summon cow 9.5 4 -8 {NoAI:1b}
+wait 25
+shot i_gun
+hold
+wait 3
+shot i_shot
+hold off
+cmd /replaceitem entity @p slot.weapon.mainhand create:cardboard_sword 1
+wait 25
+shot i_sword
+view 1
+wait 5
+shot i_back
+cmd /replaceitem entity @p slot.armor.head create:cardboard_helmet 1
+cmd /replaceitem entity @p slot.armor.chest create:cardboard_chestplate 1
+cmd /replaceitem entity @p slot.armor.legs create:cardboard_leggings 1
+cmd /replaceitem entity @p slot.armor.feet create:cardboard_boots 1
+wait 5
+sneak
+wait 10
+shot i_box
+sneak off
+view 0
+clean off
+cmd /gamemode survival
+cmd /replaceitem entity @p slot.armor.head create:copper_diving_helmet 1
+cmd /replaceitem entity @p slot.armor.chest create:copper_backtank 1 0 {Air:700}
+cmd /replaceitem entity @p slot.armor.feet create:copper_diving_boots 1
+cmd /fill -8 4 4 -2 9 10 glass
+cmd /fill -7 4 5 -3 9 9 water
+cmd /tp @p -4.5 5 7.5 180 0
+wait 60
+shot i_dive
+cmd /gamemode creative
+quit

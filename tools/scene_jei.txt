@@ -1,0 +1,24 @@
+cmd /gamemode creative
+wait 40
+jei create:milling
+wait 15
+shot j_milling
+jei create:pressing
+wait 15
+shot j_pressing
+jei create:item_application
+wait 15
+shot j_application
+jei create:mixing
+wait 20
+shot jei_mixing
+jeinext
+wait 10
+shot jei_mixing2
+jei create:compacting
+wait 20
+shot jei_compacting
+jeinext
+wait 10
+shot jei_compacting2
+quit

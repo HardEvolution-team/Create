@@ -1,0 +1,107 @@
+cmd /gamemode creative
+wait 10
+cmd /gamerule doDaylightCycle false
+cmd /gamerule sendCommandFeedback false
+cmd /time set 6000
+cmd /tp @p 5 8 8 180 25
+fly
+wait 30
+cmd /fill -6 3 -14 44 3 14 stone
+cmd /fill -6 4 -14 44 14 14 air
+cmd /clear @p
+echo == steam
+cmd /setblock 2 4 0 create:blaze_burner blaze=kindled replace {fuelLevel:1,burnTimeRemaining:100000}
+cmd /setblock 2 5 0 create:fluid_tank default replace {Uninitialized:1b}
+cmd /setblock 2 6 0 create:fluid_tank default replace {Uninitialized:1b}
+cmd /setblock 2 7 0 create:fluid_tank default replace {Uninitialized:1b}
+cmd /setblock 3 4 0 create:blaze_burner blaze=kindled replace {fuelLevel:1,burnTimeRemaining:100000}
+cmd /setblock 3 5 0 create:fluid_tank default replace {Uninitialized:1b}
+cmd /setblock 3 6 0 create:fluid_tank default replace {Uninitialized:1b}
+cmd /setblock 3 7 0 create:fluid_tank default replace {Uninitialized:1b}
+cmd /setblock 2 4 1 create:blaze_burner blaze=kindled replace {fuelLevel:1,burnTimeRemaining:100000}
+cmd /setblock 2 5 1 create:fluid_tank default replace {Uninitialized:1b}
+cmd /setblock 2 6 1 create:fluid_tank default replace {Uninitialized:1b}
+cmd /setblock 2 7 1 create:fluid_tank default replace {Uninitialized:1b}
+cmd /setblock 3 4 1 create:blaze_burner blaze=kindled replace {fuelLevel:1,burnTimeRemaining:100000}
+cmd /setblock 3 5 1 create:fluid_tank default replace {Uninitialized:1b}
+cmd /setblock 3 6 1 create:fluid_tank default replace {Uninitialized:1b}
+cmd /setblock 3 7 1 create:fluid_tank default replace {Uninitialized:1b}
+cmd /setblock 0 5 0 create:creative_fluid_tank default replace {Uninitialized:1b,TankContent:{FluidName:"water",Amount:8000}}
+cmd /setblock 1 5 0 create:mechanical_pump facing=east
+cmd /setblock 1 5 1 create:cogwheel axis=x
+cmd /setblock 0 5 1 create:creative_motor facing=east replace {ScrollValue:256}
+cmd /setblock 4 6 0 create:steam_engine face=wall,facing=east
+cmd /setblock 6 6 0 create:shaft axis=z
+cmd /setblock 6 6 1 create:flywheel axis=z
+cmd /setblock 2 8 1 create:steam_engine face=floor,facing=north
+cmd /setblock 2 10 1 create:shaft axis=x
+cmd /setblock 1 10 1 create:flywheel axis=x
+cmd /setblock 3 8 0 create:steam_whistle facing=north,wall=false
+cmd /setblock 3 9 0 create:steam_whistle_extension shape=double,size=medium
+cmd /setblock 3 10 0 create:steam_whistle_extension shape=single,size=medium
+cmd /setblock 4 7 1 create:steam_whistle facing=west,wall=true replace {Size:2}
+cmd /setblock 3 6 2 create:steam_whistle facing=north,wall=true replace {Size:0}
+cmd /setblock 4 8 0 redstone_block
+cmd /tp @p 9.5 8.5 6.5 135 25
+wait 140
+shot e_steam1
+wait 7
+shot e_steam2
+cmd /tp @p 4.5 8 4.5 180 20
+wait 20
+shot e_steam3
+echo == turntable, crafters
+cmd /setblock 14 5 0 create:turntable default
+cmd /setblock 14 4 0 create:creative_motor facing=up replace {ScrollValue:16}
+cmd /setblock 20 4 -4 chest
+cmd /setblock 19 9 -4 create:mechanical_crafter facing=south,pointing=right replace {Inventory:{Size:1,Items:[{Slot:0,id:"create:andesite_alloy",Count:1b,Damage:0s}]},}
+cmd /setblock 20 9 -4 create:mechanical_crafter facing=south,pointing=down replace {Inventory:{Size:1,Items:[{Slot:0,id:"create:andesite_alloy",Count:1b,Damage:0s}]},}
+cmd /setblock 21 9 -4 create:mechanical_crafter facing=south,pointing=left replace {Inventory:{Size:1,Items:[{Slot:0,id:"create:andesite_alloy",Count:1b,Damage:0s}]},}
+cmd /setblock 18 8 -4 create:mechanical_crafter facing=south,pointing=right replace {Inventory:{Size:1,Items:[{Slot:0,id:"create:andesite_alloy",Count:1b,Damage:0s}]},}
+cmd /setblock 19 8 -4 create:mechanical_crafter facing=south,pointing=right replace {Inventory:{Size:1,Items:[{Slot:0,id:"create:andesite_alloy",Count:1b,Damage:0s}]},}
+cmd /setblock 20 8 -4 create:mechanical_crafter facing=south,pointing=down replace {Inventory:{Size:1,Items:[{Slot:0,id:"minecraft:planks",Count:1b,Damage:0s}]},}
+cmd /setblock 21 8 -4 create:mechanical_crafter facing=south,pointing=left replace {Inventory:{Size:1,Items:[{Slot:0,id:"create:andesite_alloy",Count:1b,Damage:0s}]},}
+cmd /setblock 22 8 -4 create:mechanical_crafter facing=south,pointing=left replace {Inventory:{Size:1,Items:[{Slot:0,id:"create:andesite_alloy",Count:1b,Damage:0s}]},}
+cmd /setblock 18 7 -4 create:mechanical_crafter facing=south,pointing=right replace {Inventory:{Size:1,Items:[{Slot:0,id:"create:andesite_alloy",Count:1b,Damage:0s}]},}
+cmd /setblock 19 7 -4 create:mechanical_crafter facing=south,pointing=right replace {Inventory:{Size:1,Items:[{Slot:0,id:"minecraft:planks",Count:1b,Damage:0s}]},}
+cmd /setblock 20 7 -4 create:mechanical_crafter facing=south,pointing=down replace {Inventory:{Size:1,Items:[{Slot:0,id:"minecraft:stone",Count:1b,Damage:0s}]},}
+cmd /setblock 21 7 -4 create:mechanical_crafter facing=south,pointing=left replace {Inventory:{Size:1,Items:[{Slot:0,id:"minecraft:planks",Count:1b,Damage:0s}]},}
+cmd /setblock 22 7 -4 create:mechanical_crafter facing=south,pointing=left replace {Inventory:{Size:1,Items:[{Slot:0,id:"create:andesite_alloy",Count:1b,Damage:0s}]},}
+cmd /setblock 18 6 -4 create:mechanical_crafter facing=south,pointing=right replace {Inventory:{Size:1,Items:[{Slot:0,id:"create:andesite_alloy",Count:1b,Damage:0s}]},}
+cmd /setblock 19 6 -4 create:mechanical_crafter facing=south,pointing=right replace {Inventory:{Size:1,Items:[{Slot:0,id:"create:andesite_alloy",Count:1b,Damage:0s}]},}
+cmd /setblock 20 6 -4 create:mechanical_crafter facing=south,pointing=down replace {Inventory:{Size:1,Items:[{Slot:0,id:"minecraft:planks",Count:1b,Damage:0s}]},}
+cmd /setblock 21 6 -4 create:mechanical_crafter facing=south,pointing=left replace {Inventory:{Size:1,Items:[{Slot:0,id:"create:andesite_alloy",Count:1b,Damage:0s}]},}
+cmd /setblock 22 6 -4 create:mechanical_crafter facing=south,pointing=left replace {Inventory:{Size:1,Items:[{Slot:0,id:"create:andesite_alloy",Count:1b,Damage:0s}]},}
+cmd /setblock 19 5 -4 create:mechanical_crafter facing=south,pointing=right replace {Inventory:{Size:1,Items:[{Slot:0,id:"create:andesite_alloy",Count:1b,Damage:0s}]},}
+cmd /setblock 20 5 -4 create:mechanical_crafter facing=south,pointing=down replace {Inventory:{Size:1,Items:[{Slot:0,id:"create:andesite_alloy",Count:1b,Damage:0s}]},}
+cmd /setblock 21 5 -4 create:mechanical_crafter facing=south,pointing=left replace {Inventory:{Size:1,Items:[{Slot:0,id:"create:andesite_alloy",Count:1b,Damage:0s}]},}
+cmd /setblock 26 5 -4 create:mechanical_crafter facing=south,pointing=right replace {Inventory:{Size:1,Items:[{Slot:0,id:"minecraft:diamond",Count:1b,Damage:0s}]},}
+cmd /setblock 26 6 -4 create:mechanical_crafter facing=south,pointing=right replace {Inventory:{Size:1,Items:[{Slot:0,id:"minecraft:diamond",Count:1b,Damage:0s}]},}
+cmd /setblock 26 7 -4 create:mechanical_crafter facing=south,pointing=right replace {Inventory:{Size:1,Items:[{Slot:0,id:"minecraft:diamond",Count:1b,Damage:0s}]},}
+cmd /setblock 27 5 -4 create:mechanical_crafter facing=south,pointing=right replace {Cover:1b}
+cmd /setblock 27 6 -4 create:mechanical_crafter facing=south,pointing=right replace {}
+cmd /setblock 27 7 -4 create:mechanical_crafter facing=south,pointing=right replace {}
+cmd /setblock 28 5 -4 create:mechanical_crafter facing=south,pointing=down replace {Inventory:{Size:1,Items:[{Slot:0,id:"minecraft:diamond",Count:1b,Damage:0s}]},}
+cmd /setblock 28 6 -4 create:mechanical_crafter facing=south,pointing=down replace {Inventory:{Size:1,Items:[{Slot:0,id:"minecraft:diamond",Count:1b,Damage:0s}]},}
+cmd /setblock 28 7 -4 create:mechanical_crafter facing=south,pointing=down replace {Inventory:{Size:1,Items:[{Slot:0,id:"minecraft:diamond",Count:1b,Damage:0s}]},}
+cmd /tp @p 20.5 7 1.5 180 3
+wait 20
+shot e_craft0
+cmd /setblock 23 7 -4 create:cogwheel axis=z
+cmd /setblock 23 7 -5 create:creative_motor facing=south replace {ScrollValue:64}
+wait 14
+shot e_craft1
+wait 40
+shot e_craft2
+wait 28
+shot e_craft3
+wait 16
+shot e_craft4
+cmd /tp @p 27.5 7 0.5 180 5
+cmd /give @p create:wrench
+wait 20
+shot e_grid
+cmd /tp @p 14.5 7.5 3.5 180 35
+wait 20
+shot e_turn
+quit

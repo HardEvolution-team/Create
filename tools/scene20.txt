@@ -1,0 +1,127 @@
+cmd /gamemode creative
+wait 10
+cmd /gamerule doDaylightCycle false
+cmd /gamerule doMobSpawning false
+cmd /gamerule sendCommandFeedback false
+cmd /time set 6000
+cmd /tp @p 5 10 8 180 30
+fly
+wait 30
+gui off
+cmd /fill -30 3 -30 60 3 20 stone
+cmd /fill -30 4 -30 60 9 20 air
+cmd /clear @p
+cmd /fill 0 4 0 12 4 0 create:track shape=xo
+cmd /probe use 5 4 0 track_station up 0 -90
+cmd /probe again 5 3 3 up -90
+wait 20
+cmd /probe msg 5 4 3 {Name:"Central"}
+cmd /probe map 5 4 3 1 give
+wait 50
+cmd /tp @p 5 5 5 180 60
+gui on
+wait 12
+shot t_map
+gui off
+cmd /clear @p
+cmd /setblock -5 4 0 minecraft:chest 2 replace {Items:[{Slot:0b,id:"minecraft:iron_ingot",Count:64b}]}
+cmd /setblock -4 4 0 create:packager facing=east
+cmd /probe use -4 4 0 stock_link up
+cmd /setblock -8 5 0 stone
+wait 20
+cmd /probe tuned -8 5 0 factory_gauge south -4 5 0
+wait 5
+cmd /tp @p -7.5 4 3 180 0
+wait 12
+cmd /probe gauge -8 5 1 minecraft:air open
+wait 10
+shot t_gui_gauge
+close
+wait 5
+cmd /setblock -2 4 -12 minecraft:rail 1
+cmd /setblock -1 4 -12 minecraft:rail 1
+cmd /setblock 0 4 -12 minecraft:rail 1
+cmd /setblock 1 4 -12 minecraft:rail 1
+cmd /setblock 2 4 -12 minecraft:rail 1
+cmd /setblock 3 4 -12 minecraft:rail 1
+cmd /setblock 4 4 -12 minecraft:rail 1
+cmd /setblock 5 4 -12 minecraft:rail 1
+cmd /setblock 6 4 -12 minecraft:rail 1
+cmd /setblock 7 4 -12 minecraft:rail 1
+cmd /setblock 8 4 -12 minecraft:rail 1
+cmd /setblock 9 3 -12 minecraft:redstone_block
+cmd /setblock 9 4 -12 minecraft:golden_rail 10
+cmd /setblock 10 4 -12 minecraft:redstone_block
+cmd /setblock 10 5 -12 minecraft:golden_rail 10
+cmd /setblock 11 5 -12 minecraft:redstone_block
+cmd /setblock 11 6 -12 minecraft:golden_rail 10
+cmd /setblock 12 6 -12 minecraft:redstone_block
+cmd /setblock 12 7 -12 minecraft:golden_rail 10
+cmd /setblock 13 7 -12 minecraft:redstone_block
+cmd /setblock 13 8 -12 minecraft:golden_rail 9
+cmd /setblock 14 7 -12 minecraft:redstone_block
+cmd /setblock 14 8 -12 minecraft:golden_rail 9
+cmd /setblock 15 7 -12 minecraft:redstone_block
+cmd /setblock 15 8 -12 minecraft:golden_rail 9
+cmd /setblock 16 7 -12 minecraft:redstone_block
+cmd /setblock 16 8 -12 minecraft:golden_rail 9
+cmd /setblock 17 7 -12 minecraft:stone
+cmd /setblock 17 8 -12 minecraft:rail 1
+cmd /setblock 18 7 -12 minecraft:stone
+cmd /setblock 18 8 -12 minecraft:rail 1
+cmd /setblock 19 7 -12 minecraft:stone
+cmd /setblock 19 8 -12 minecraft:rail 1
+cmd /setblock 20 7 -12 minecraft:stone
+cmd /setblock 20 8 -12 minecraft:rail 1
+cmd /setblock 21 7 -12 minecraft:stone
+cmd /setblock 21 8 -12 minecraft:rail 1
+cmd /setblock 22 7 -12 minecraft:stone
+cmd /setblock 22 8 -12 minecraft:rail 1
+cmd /setblock 23 7 -12 minecraft:stone
+cmd /setblock 23 8 -12 minecraft:rail 1
+cmd /setblock 24 7 -12 minecraft:stone
+cmd /setblock 24 8 -12 minecraft:rail 1
+cmd /setblock 25 7 -12 minecraft:stone
+cmd /setblock 25 8 -12 minecraft:rail 1
+cmd /setblock 26 7 -12 minecraft:stone
+cmd /setblock 26 8 -12 minecraft:rail 1
+cmd /setblock 27 7 -12 minecraft:stone
+cmd /setblock 27 8 -12 minecraft:rail 1
+cmd /setblock 28 7 -12 minecraft:stone
+cmd /setblock 28 8 -12 minecraft:rail 1
+cmd /setblock 29 7 -12 minecraft:stone
+cmd /setblock 29 8 -12 minecraft:rail 1
+cmd /setblock 2 4 -12 create:cart_assembler shape=east_west,powered=false,backwards=true replace {Rail:"controller_rail"}
+cmd /setblock 5 4 -12 create:cart_assembler shape=east_west,powered=false,backwards=true replace {Rail:"controller_rail"}
+cmd /setblock 2 5 -12 slime
+cmd /setblock 3 5 -12 slime
+cmd /setblock 4 5 -12 slime
+cmd /setblock 5 5 -12 slime
+cmd /setblock 3 6 -12 brick_block
+cmd /setblock 4 6 -12 create:cogwheel axis=y
+cmd /setblock 5 6 -12 chest 2
+cmd /summon minecart 2.5 4.1 -11.5
+cmd /summon minecart 5.5 4.1 -11.5
+cmd /tp @p 8 9 -3 180 20
+wait 15
+shot t_carts_before
+cmd /setblock 2 3 -12 redstone_block
+cmd /setblock 5 3 -12 redstone_block
+wait 6
+shot t_carts_0
+wait 6
+shot t_carts_1
+wait 6
+shot t_carts_2
+wait 6
+shot t_carts_3
+wait 6
+shot t_carts_4
+wait 6
+shot t_carts_5
+wait 6
+shot t_carts_6
+wait 6
+shot t_carts_7
+wait 20
+quit

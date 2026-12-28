@@ -1,0 +1,39 @@
+cmd /gamemode creative
+wait 10
+cmd /gamerule doDaylightCycle false
+cmd /gamerule doMobSpawning false
+cmd /gamerule sendCommandFeedback false
+cmd /time set 6000
+cmd /tp @p 5 10 8 180 30
+fly
+wait 30
+gui off
+cmd /fill -30 3 -30 60 3 20 stone
+cmd /fill -30 4 -30 60 9 20 air
+cmd /clear @p
+cmd /setblock 20 4 5 create:track shape=xo
+cmd /setblock 32 4 14 create:track shape=zo
+cmd /gamemode survival
+cmd /tp @p 21 4 7 162 42
+wait 10
+gui on
+cmd /give @p create:track 5
+wait 5
+wait 10
+hold
+wait 2
+hold off
+wait 8
+shot t_cost_first
+wait 5
+cmd /tp @p 30.5 4 11 -29.7 19.4
+wait 200
+shot t_cost_few
+cmd /give @p create:track 64
+wait 10
+shot t_cost_enough
+cmd /clear @p
+cmd /gamemode creative
+gui off
+wait 10
+quit

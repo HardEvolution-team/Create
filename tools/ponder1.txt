@@ -1,0 +1,46 @@
+wait 20
+ccmd ponder check
+wait 5
+ccmd ponder
+wait 10
+shot pond_index
+close
+ccmd ponder shaft 0 60
+wait 25
+shot pond_shaft_0
+ccmd ponder belt_connector 0 200
+wait 25
+shot pond_belt_connector_0
+ccmd ponder mechanical_press 0 200
+wait 25
+shot pond_mechanical_press_0
+ccmd ponder mechanical_mixer 0 200
+wait 25
+shot pond_mechanical_mixer_0
+ccmd ponder fluid_tank 0 200
+wait 25
+shot pond_fluid_tank_0
+ccmd ponder mechanical_crafter 0 300
+wait 25
+shot pond_mechanical_crafter_0
+ccmd ponder chain_conveyor 0 200
+wait 25
+shot pond_chain_conveyor_0
+ccmd ponder factory_gauge 0 300
+wait 25
+shot pond_factory_gauge_0
+ccmd ponder track_station 0 200
+wait 25
+shot pond_track_station_0
+ccmd ponder water_wheel 0 150
+wait 25
+shot pond_water_wheel_0
+ccmd ponder mechanical_arm 0 300
+wait 25
+shot pond_mechanical_arm_0
+ccmd ponder display_board 0 250
+wait 25
+shot pond_display_board_0
+close
+wait 5
+quit

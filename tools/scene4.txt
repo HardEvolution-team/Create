@@ -1,0 +1,98 @@
+cmd /gamemode creative
+cmd /gamerule doDaylightCycle false
+cmd /gamerule sendCommandFeedback true
+cmd /time set 6000
+cmd /tp @p 3 12 5 180 40
+fly
+wait 50
+cmd /fill -6 3 -8 22 3 10 stone
+cmd /fill -6 4 -8 22 11 10 air
+cmd /clear @p
+cmd /setblock 0 6 0 create:water_wheel facing=south
+cmd /setblock 4 6 0 create:large_water_wheel axis=z
+cmd /setblock 4 6 -1 create:large_water_wheel axis=z
+cmd /setblock 9 6 0 create:large_water_wheel axis=z
+cmd /setblock 13 6 0 create:water_wheel facing=up
+cmd /setblock 1 7 0 water
+cmd /setblock 11 8 0 water
+cmd /setblock 9 6 1 create:shaft axis=z
+cmd /setblock 13 4 3 create:copper_valve_handle facing=up
+cmd /setblock 15 4 3 create:red_valve_handle facing=up
+cmd /setblock 17 5 0 stone
+cmd /setblock 17 5 1 create:light_gray_valve_handle facing=south
+cmd /setblock 15 4 5 create:shaft axis=y
+cmd /setblock 15 5 5 create:blue_valve_handle facing=up
+wait 40
+echo == wood
+cmd /replaceitem entity @p slot.weapon.mainhand planks 4 2
+cmd /tp @p 9 6 4 180 0
+wait 10
+use 8 7 0
+use 0 6 0
+wait 5
+cmd /testforblock 9 6 0 create:large_water_wheel * {Material:{Name:"minecraft:planks",Properties:{variant:"birch"}}}
+cmd /tp @p 5 7 7 180 10
+wait 30
+shot w_a
+wait 7
+shot w_b
+cmd /tp @p 15 7.5 7 180 45
+wait 20
+shot w_valves
+echo == valve turns and stops
+cmd /clear @p
+wait 5
+use 15 5 5
+wait 2
+cmd /testforblock 15 4 5 create:shaft axis=y {Speed:32.0f}
+wait 20
+cmd /testforblock 15 4 5 create:shaft axis=y {Speed:0.0f}
+echo == tap on the field turns it, hold opens the slider
+cmd /tp @p 13.5 5.5 3.5 180 89.9
+wait 10
+hold on
+wait 2
+hold off
+wait 5
+cmd /testforblock 13 4 3 create:copper_valve_handle * {TargetAngle:90,ScrollValue:45}
+wait 25
+hold on
+wait 16
+shot w_slider
+hold off
+release 5000 5000 1
+wait 5
+cmd /testforblock 13 4 3 create:copper_valve_handle * {ScrollValue:180}
+echo == dye keeps the angle
+cmd /tp @p 13.5 6 5.5 180 40
+cmd /replaceitem entity @p slot.weapon.mainhand dye 4 11
+wait 10
+use 13 4 3
+wait 5
+cmd /testforblock 13 4 3 create:yellow_valve_handle * {ScrollValue:180}
+echo == placing a large wheel
+cmd /replaceitem entity @p slot.weapon.mainhand create:large_water_wheel 4
+cmd /tp @p 2.5 5 8 180 45
+wait 15
+use 2 3 5
+wait 10
+cmd /testfor @p {SelectedItem:{id:"create:large_water_wheel"}}
+shot w_placed
+echo == wrench takes the wheel by its rim
+cmd /gamemode survival
+cmd /replaceitem entity @p slot.weapon.mainhand create:wrench
+cmd /tp @p 9.5 4 3.5 180 0
+sneak on
+wait 10
+use 8 5 0
+wait 5
+sneak off
+wait 5
+cmd /testforblock 9 6 0 air
+cmd /testforblock 8 7 0 air
+cmd /testfor @p {Inventory:[{id:"create:large_water_wheel"}]}
+cmd /gamemode creative
+gui on
+pages ^create:
+wait 20
+quit

@@ -1,0 +1,25 @@
+cmd /gamemode creative
+wait 40
+jei create:deploying
+wait 20
+shot j_deploying
+jei create:sequenced_assembly
+wait 20
+shot j_assembly
+jei create:spout_filling
+wait 20
+shot j_filling
+jei create:mechanical_crafting
+wait 20
+shot j_grid
+close
+cmd /replaceitem entity @p slot.hotbar.0 create:deployer 1
+cmd /replaceitem entity @p slot.hotbar.1 create:mechanical_arm 1
+cmd /replaceitem entity @p slot.hotbar.2 create:sequenced_gearshift 1
+cmd /replaceitem entity @p slot.hotbar.3 create:creative_crate 1
+cmd /replaceitem entity @p slot.hotbar.4 create:item_hatch 1
+cmd /replaceitem entity @p slot.hotbar.5 create:incomplete_precision_mechanism 1 0 {SequencedAssembly:{id:"sequenced_assembly/precision_mechanism",step:7,progress:0.46f}}
+cmd /replaceitem entity @p slot.hotbar.6 create:unprocessed_obsidian_sheet 1
+wait 10
+shot d_items
+quit

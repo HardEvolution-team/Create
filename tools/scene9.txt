@@ -1,0 +1,88 @@
+cmd /gamemode creative
+wait 10
+cmd /gamerule doDaylightCycle false
+cmd /gamerule doFireTick false
+cmd /gamerule sendCommandFeedback true
+cmd /time set 6000
+cmd /tp @p 5 7 8 180 25
+fly
+wait 30
+cmd /fill -6 3 -8 30 3 10 stone
+cmd /fill -6 4 -8 30 12 10 air
+cmd /clear @p
+echo == by hand: fan and drill look at the player, saw joins the shaft
+cmd /setblock 0 4 0 stone
+cmd /replaceitem entity @p slot.weapon.mainhand create:encased_fan 4
+cmd /tp @p 0.5 4 4 180 21
+wait 7
+hold
+wait 2
+hold off
+wait 7
+cmd /testforblock 0 4 1 create:encased_fan facing=south
+cmd /setblock 3 4 0 stone
+cmd /replaceitem entity @p slot.weapon.mainhand create:mechanical_drill 4
+cmd /tp @p 3.5 4 4 180 21
+wait 7
+hold
+wait 2
+hold off
+wait 7
+cmd /testforblock 3 4 1 create:mechanical_drill facing=south
+echo == sand paper
+cmd /tp @p 6.5 4 4 180 0
+cmd /replaceitem entity @p slot.weapon.mainhand create:sand_paper 1
+cmd /replaceitem entity @p slot.weapon.offhand create:rose_quartz 2
+wait 7
+hold
+wait 45
+hold off
+wait 5
+cmd /testfor @p {Inventory:[{id:"create:polished_rose_quartz"}]}
+cmd /clear @p
+echo == views
+cmd /setblock 0 4 -2 create:creative_motor facing=east replace {ScrollValue:128}
+cmd /setblock 1 4 -2 create:encased_fan facing=east
+cmd /setblock 2 3 -2 lava
+cmd /setblock 3 4 -2 lava
+cmd /setblock 3 4 -3 glass
+cmd /setblock 3 4 -1 glass
+cmd /setblock 2 4 -3 glass
+cmd /setblock 2 4 -1 glass
+cmd /setblock 4 4 -2 create:depot default replace {HeldItem:{Item:{id:"minecraft:iron_ore",Count:32b},Pos:0.5f}}
+cmd /setblock 8 4 -3 create:creative_motor facing=south replace {ScrollValue:-60}
+cmd /setblock 10 4 -3 create:creative_motor facing=south replace {ScrollValue:60}
+cmd /setblock 8 4 -2 create:crushing_wheel axis=z
+cmd /setblock 10 4 -2 create:crushing_wheel axis=z
+wait 10
+cmd /summon item 9.5 5.5 -1.5 {Item:{id:"minecraft:cobblestone",Count:64b},PickupDelay:200}
+cmd /setblock 14 4 -3 create:creative_motor facing=south replace {ScrollValue:24}
+cmd /setblock 14 4 -2 create:mechanical_saw facing=up,axis_along_first=false
+cmd /setblock 15 4 -2 create:depot
+cmd /setblock 16 4 -2 create:creative_motor facing=east replace {ScrollValue:24}
+cmd /setblock 17 4 -2 create:mechanical_saw facing=east
+cmd /setblock 20 4 -2 create:creative_motor facing=up replace {ScrollValue:24}
+cmd /setblock 20 5 -2 create:mechanical_drill facing=up
+cmd /setblock 23 4 -2 create:creative_motor facing=up replace {ScrollValue:256}
+cmd /setblock 23 5 -2 create:encased_fan facing=up
+cmd /setblock 23 6 -2 create:chute
+cmd /setblock 23 7 -2 create:chute facing=down,shape=window
+cmd /summon item 14.5 5.2 -1.5 {Item:{id:"minecraft:log",Count:3b},PickupDelay:200}
+cmd /gamerule sendCommandFeedback false
+clean on
+cmd /tp @p 2.8 5.2 1.5 180 20
+wait 14
+shot e_fan
+cmd /tp @p 9.5 6.5 2 180 30
+wait 12
+shot e_wheels
+cmd /tp @p 15.8 5.6 1.5 180 24
+wait 12
+shot e_saws
+cmd /tp @p 21.5 6 2 180 10
+wait 12
+shot e_drill_chute
+cmd /tp @p 1.5 5 5 180 14
+wait 10
+shot e_byhand
+quit

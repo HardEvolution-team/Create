@@ -1,0 +1,108 @@
+cmd /gamemode creative
+wait 10
+cmd /gamerule doDaylightCycle false
+cmd /gamerule sendCommandFeedback false
+cmd /time set 6000
+cmd /tp @p 10 8 8 180 25
+fly
+wait 30
+cmd /fill -6 3 -14 44 3 14 stone
+cmd /fill -6 4 -14 44 14 14 air
+cmd /kill @e[type=item]
+cmd /clear @p
+clean
+echo == arms
+cmd /fill -6 4 -14 44 14 14 air
+cmd /kill @e[type=item]
+cmd /setblock 0 4 0 create:depot default replace {HeldItem:{Item:{id:"minecraft:apple",Count:64b,Damage:0s},Pos:0.5f,InDirection:0}}
+cmd /setblock 4 4 0 create:depot
+cmd /setblock 8 4 0 create:mechanical_arm ceiling=true
+cmd /setblock 2 3 -1 create:creative_motor facing=up replace {ScrollValue:16}
+cmd /setblock 2 4 -1 create:cogwheel axis=y
+cmd /replaceitem entity @p slot.weapon.mainhand create:mechanical_arm 2
+cmd /tp @p 0.5 7 0.5 0 90
+wait 20
+hold
+wait 2
+hold off
+wait 10
+shot b_take
+cmd /tp @p 4.5 7 0.5 0 90
+wait 20
+hold
+wait 2
+hold off
+wait 8
+hold
+wait 2
+hold off
+wait 10
+cmd /tp @p 2.5 6 3.5 180 45
+wait 15
+shot b_selected
+cmd /tp @p 2.5 7 0.5 180 90
+wait 20
+hold
+wait 2
+hold off
+wait 5
+cmd /tp @p 2.5 6.5 4 180 35
+wait 15
+shot b_arm1
+wait 12
+shot b_arm2
+wait 12
+shot b_arm3
+wait 12
+shot b_arm4
+cmd /replaceitem entity @p slot.weapon.mainhand create:goggles 1
+cmd /tp @p 2.5 6 2.5 180 45
+wait 15
+cmd /tp @p 8 5 3 180 0
+wait 10
+shot b_ceiling
+echo == gearshift, crate, hatch
+cmd /fill -6 4 -14 44 14 14 air
+cmd /kill @e[type=item]
+cmd /setblock 0 4 0 create:sequenced_gearshift axis=x,vertical=false
+cmd /setblock -1 4 0 create:creative_motor facing=east
+cmd /setblock 1 4 0 create:shaft axis=x
+cmd /setblock 4 4 0 create:creative_crate default replace {Filter:{id:"minecraft:apple",Count:1b,Damage:0s}}
+cmd /setblock 7 4 0 chest
+cmd /setblock 7 4 1 create:item_hatch facing=north,open=false replace {Filter:{id:"minecraft:apple",Count:1b,Damage:0s}}
+cmd /setblock 9 4 0 create:sequenced_gearshift axis=x,vertical=true
+cmd /replaceitem entity @p slot.weapon.mainhand minecraft:apple 5
+cmd /tp @p 7.5 3.6 2.8 180 30
+wait 20
+shot c_hatch
+hold
+wait 2
+hold off
+wait 4
+shot c_hatch_open
+cmd /tp @p 3.5 6 5 180 25
+wait 20
+shot c_blocks
+cmd /clear @p
+cmd /tp @p 0.5 4 2.5 180 30
+wait 15
+hold
+wait 2
+hold off
+wait 10
+shot c_gui
+close
+wait 10
+echo == items
+cmd /replaceitem entity @p slot.hotbar.0 create:deployer 1
+cmd /replaceitem entity @p slot.hotbar.1 create:mechanical_arm 1
+cmd /replaceitem entity @p slot.hotbar.2 create:sequenced_gearshift 1
+cmd /replaceitem entity @p slot.hotbar.3 create:creative_crate 1
+cmd /replaceitem entity @p slot.hotbar.4 create:item_hatch 1
+cmd /replaceitem entity @p slot.hotbar.5 create:incomplete_precision_mechanism 1 0 {SequencedAssembly:{id:"sequenced_assembly/precision_mechanism",step:7,progress:0.46f}}
+cmd /replaceitem entity @p slot.hotbar.6 create:unprocessed_obsidian_sheet 1
+wait 10
+clean
+wait 5
+shot d_items
+quit

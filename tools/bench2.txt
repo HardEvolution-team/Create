@@ -1,0 +1,56 @@
+gui off
+cap 260
+cmd /gamemode creative
+cmd /gamerule doDaylightCycle false
+cmd /gamerule doMobSpawning false
+cmd /gamerule sendCommandFeedback false
+cmd /time set 6000
+fly
+cmd /tp @p 6 9 6 180 35
+set com.electrifiedded.archaiclib.modern.kinetics.client.RotorBatch on false
+wait 100
+cmd /fill 0 4 0 71 75 0 create:cogwheel axis=z
+cmd /setblock 0 4 -1 create:creative_motor facing=south
+cmd /tp @p 36.5 38 46 180 0
+wait 160
+fps first_old
+wait 40
+fps first_old2
+cmd /fill 0 4 -1 71 75 0 air
+cmd /tp @p 6 9 4 180 35
+set com.electrifiedded.archaiclib.modern.kinetics.client.RotorBatch on true
+wait 60
+cmd /fill -4 3 -12 24 3 6 stone
+cmd /fill 0 4 0 9 4 0 create:cogwheel axis=z
+cmd /setblock 0 4 -1 create:creative_motor facing=south
+cmd /fill 1 4 -1 9 4 -4 create:shaft axis=z
+cmd /setblock 11 4 -3 create:creative_motor facing=south
+cmd /setblock 11 4 -2 create:mechanical_drill facing=south
+cmd /setblock 13 4 -3 create:creative_motor facing=south
+cmd /setblock 13 4 -2 create:encased_fan facing=south
+wait 40
+shot rot2_on
+set com.electrifiedded.archaiclib.modern.kinetics.client.RotorBatch on false
+wait 4
+shot rot2_off
+cfg enabled true
+wait 40
+shot rot3_off
+set com.electrifiedded.archaiclib.modern.kinetics.client.RotorBatch on true
+wait 10
+shot rot3_on
+cfg enabled false
+cmd /fill -4 3 -12 24 9 6 air
+cmd /fill 0 4 0 71 75 0 create:cogwheel axis=z
+cmd /setblock 0 4 -1 create:creative_motor facing=south
+cmd /tp @p 36.5 38 46 180 0
+wait 160
+fps new
+set com.electrifiedded.archaiclib.modern.kinetics.client.RotorBatch on false
+wait 60
+fps old
+shot bench_old
+set com.electrifiedded.archaiclib.modern.kinetics.client.RotorBatch on true
+wait 5
+shot bench_new
+quit

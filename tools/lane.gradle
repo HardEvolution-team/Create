@@ -1,0 +1,19 @@
+// a test server in a folder of its own, see LANE in kinetics_test.py; late, because the plugin sets the folder too
+gradle.taskGraph.whenReady { g ->
+    String lane = System.getenv('LANE_DIR')
+    if (lane) g.allTasks.findAll { it.name == 'runServer' }.each { t ->
+        t.workingDir = new File(lane)
+        // every Gradle start writes the mappings anew, also under a running server: each lane reads a copy
+        t.doFirst {
+            def own = { File f -> File to = new File(lane, 'mappings/' + f.name); to.parentFile.mkdirs(); 
+                // another start may be writing it right now
+                byte[] a = f.bytes
+                for (int i = 0; i < 20; i++) { sleep(700); byte[] b = f.bytes; if (b.length > 0 && Arrays.equals(a, b)) break; a = b }
+                to.bytes = a; to }
+            int n = 0
+            t.classpath = t.project.files(t.classpath.files.collect { it.path.replace('\\', '/').contains('/local/mappings/') ? (n++ >= 0 ? own(it) : it) : it })
+            t.jvmArgs = t.jvmArgs.collect { String a -> def m = a =~ /[A-Za-z]:[^;=]*[\\\/]local[\\\/]mappings[\\\/][^;=]+/; m.find() ? (n++ >= 0 ? a.replace(m.group(), own(new File(m.group())).path) : a) : a }
+            println "lane: ${n} mapping files of its own"
+        }
+    }
+}
