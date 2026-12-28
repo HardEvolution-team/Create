@@ -15,7 +15,7 @@ Both jars go into `mods/`: Create from [Releases](https://github.com/HardEvoluti
 
 The build takes ArchaicLib from a folder beside this one: build it first as `../ArchaicLib`, then run `./gradlew build` here. Java 25.
 
-Changes: `CHANGELOG.md`. State and plan (in Russian): `PLAN.md`.
+Changes of each version are listed in its release.
 
 - Discord: https://discord.gg/h8Se4W3BFa
 - Port by electrifiedded
